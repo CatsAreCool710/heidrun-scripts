@@ -1,0 +1,47 @@
+; @name emotes
+; @version 1.0.0
+; @description The emotes everyone knows: /shrug, /tableflip, /unflip, /lenny and /disapprove, with any text you add before them, as Discord does.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands shrug tableflip unflip lenny disapprove
+;
+; Emotes for Heydrun
+;
+;   /shrug [text]       ¯\_(ツ)_/¯
+;   /tableflip [text]   (╯°□°)╯︵ ┻━┻
+;   /unflip [text]      ┬─┬ ノ( ゜-゜ノ)
+;   /lenny [text]       ( ͡° ͜ʖ ͡°)
+;   /disapprove [text]  ಠ_ಠ
+;
+; Any text you add goes before the emote. Sent to the channel or query you type it in;
+; in the server buffer you see it yourself. Heydrun's own /flip still flips a table slowly.
+
+alias shrug {
+  set -l %line $trim($1- ¯\_(ツ)_/¯)
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}
+
+alias tableflip {
+  set -l %line $trim($1- (╯°□°)╯︵ ┻━┻)
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}
+
+alias unflip {
+  set -l %line $trim($1- ┬─┬ ノ( ゜-゜ノ))
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}
+
+alias lenny {
+  set -l %line $trim($1- ( ͡° ͜ʖ ͡°))
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}
+
+alias disapprove {
+  set -l %line $trim($1- ಠ_ಠ)
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}

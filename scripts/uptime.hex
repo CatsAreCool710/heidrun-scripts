@@ -1,0 +1,16 @@
+; @name uptime
+; @version 1.0.0
+; @description Say how long your phone has been on, with /uptime.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands uptime
+;
+; Uptime for Heydrun
+;
+;   /uptime   how long the phone has been on, as /sysinfo uptime says it
+
+alias uptime {
+  set -l %line $sysinfo(uptime)
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}

@@ -1,0 +1,20 @@
+; @name hug
+; @version 1.0.0
+; @description Give someone a hug with /hug.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands hug
+;
+; Hug for Heydrun
+;
+;   /hug <nick>   hugs them
+
+alias hug {
+  if ($len($1) == 0) {
+    echo -a Usage: /hug <nick>
+    return
+  }
+  set -l %line hugs $1
+  if ($chan == *server*) { echo -a * $me %line }
+  else { me %line }
+}

@@ -1,0 +1,46 @@
+; @name 8ball
+; @version 1.0.0
+; @description Ask the magic 8-ball a question, and it answers in the channel with one of its twenty classic replies.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands 8ball
+;
+; Magic 8-ball for Heydrun
+;
+;   /8ball <question>   the question, then what the 8-ball says
+;
+; Sent to the channel or query you type it in; in the server buffer you see it yourself.
+
+on LOAD {
+  set %8ball_answers $list()
+  push %8ball_answers It is certain.
+  push %8ball_answers It is decidedly so.
+  push %8ball_answers Without a doubt.
+  push %8ball_answers Yes, definitely.
+  push %8ball_answers You may rely on it.
+  push %8ball_answers As I see it, yes.
+  push %8ball_answers Most likely.
+  push %8ball_answers Outlook good.
+  push %8ball_answers Yes.
+  push %8ball_answers Signs point to yes.
+  push %8ball_answers Reply hazy, try again.
+  push %8ball_answers Ask again later.
+  push %8ball_answers Better not tell you now.
+  push %8ball_answers Cannot predict now.
+  push %8ball_answers Concentrate and ask again.
+  push %8ball_answers Don't count on it.
+  push %8ball_answers My reply is no.
+  push %8ball_answers My sources say no.
+  push %8ball_answers Outlook not so good.
+  push %8ball_answers Very doubtful.
+}
+
+alias 8ball {
+  if ($len($1-) == 0) {
+    echo -a Usage: /8ball <question>
+    return
+  }
+  set -l %line $1- 8-ball says: $pick(%8ball_answers)
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}

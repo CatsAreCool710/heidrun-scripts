@@ -1,0 +1,22 @@
+; @name trout
+; @version 1.0.0
+; @description mIRC's classic: /trout slaps someone around a bit with a large trout.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands trout
+;
+; Trout slap for Heydrun
+;
+;   /trout <nick>   slaps them around a bit with a large trout, as mIRC's popup did
+;
+; Heydrun's own /slap picks a different fish each time.
+
+alias trout {
+  if ($len($1) == 0) {
+    echo -a Usage: /trout <nick>
+    return
+  }
+  set -l %line slaps $1 around a bit with a large trout
+  if ($chan == *server*) { echo -a * $me %line }
+  else { me %line }
+}

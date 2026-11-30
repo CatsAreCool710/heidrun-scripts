@@ -1,0 +1,57 @@
+# Checks every pull request and every push to main. Read-only, and never pull_request_target, so a
+# pull request's code never runs with write access or secrets.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test the tool
+        run: python -m unittest discover -s tools -p "test_*.py"
+      - name: Lint every script
+        run: python tools/heydrun_scripts.py lint
+      - name: One script, its version raised
+        if: github.event_name == 'pull_request'
+        run: python tools/heydrun_scripts.py lint --base origin/${{ github.base_ref }}
+      - name: Build the catalogue
+        run: python tools/heydrun_scripts.py build _site
+
+  # Each script loaded in Heydrun's own engine, as irssi's checks load each in irssi.
+  load:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: heydrun-scripts
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: CatsAreCool710/Heydrun
+          ref: dev
+          path: Heydrun
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Load every script
+        working-directory: Heydrun
+        env:
+          HEYDRUN_SCRIPTS: ${{ github.workspace }}/heydrun-scripts
+        run: ./gradlew :app:testDebugUnitTest --tests "fail.terrible.dev.heydrun.script.HexEngineTest.theCataloguesScriptsLoadCleanly" --console=plain

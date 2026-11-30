@@ -1,0 +1,48 @@
+; @name brag
+; @version 1.0.0
+; @description Textual's brag: how many channels and networks you're on, and how many people you have power over as op, halfop or voice.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands brag
+;
+; Brag for Heydrun
+;
+;   /brag   your channels, networks and power, as Textual said it
+;
+; Counted on every network you're connected to, by your nick on the network you type it on.
+
+alias brag {
+  set -l %chans 0
+  set -l %ops 0
+  set -l %hops 0
+  set -l %voices 0
+  set -l %over $map()
+  foreach %net $networks {
+    foreach %c $chans(%net) {
+      inc %chans
+      set -l %power 0
+      if ($isop($me, %c, %net) == true) {
+        inc %ops
+        set -l %power 1
+      }
+      elseif ($ishop($me, %c, %net) == true) {
+        inc %hops
+        set -l %power 1
+      }
+      elseif ($isvoice($me, %c, %net) == true) {
+        inc %voices
+        set -l %power 1
+      }
+      if (%power == 1) {
+        foreach %u $nicks(%c, %net) {
+          if (%u != $me) { setat %over %u 1 }
+        }
+      }
+    }
+  }
+  set -l %line I am in $plural(%chans, channel) while connected to $plural($len($networks), network).
+  if (%ops == 0 && %hops == 0 && %voices == 0) { set -l %line %line I have no power whatsoever. }
+  else { set -l %line %line I have $plural(%ops, op), $plural(%hops, halfop) and $plural(%voices, voice), with power over $plural($len($keys(%over)), unique user). }
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}

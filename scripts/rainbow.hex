@@ -1,0 +1,41 @@
+; @name rainbow
+; @version 1.0.0
+; @description Send text with each letter in the next colour with /rainbow; $rainbow_text(text) for other scripts.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands rainbow
+;
+; Rainbow text for Heydrun
+;
+;   /rainbow <text>   each letter in the next colour; a screen reader reads the text as usual
+
+on LOAD {
+  set %rainbow_colours $list(04, 07, 08, 09, 12, 13)
+}
+
+alias rainbow {
+  if ($len($1-) == 0) {
+    echo -a Usage: /rainbow <text>
+    return
+  }
+  set -l %line $rainbow_text($1-)
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}
+
+alias rainbow_text {
+  set -l %s $1-
+  set -l %out
+  set -l %i 0
+  set -l %n 0
+  while (%i < $len(%s)) {
+    set -l %c $substr(%s, %i, 1)
+    if ($asc(%c) == 32) { set -l %out %out%c }
+    else {
+      set -l %out %out$chr(3)$get(%rainbow_colours, $calc(%n % 6))%c
+      inc %n
+    }
+    inc %i
+  }
+  return %out$chr(15)
+}

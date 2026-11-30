@@ -1,0 +1,32 @@
+; @name lart
+; @version 1.0.0
+; @description The luser attitude readjustment tool: /lart gives someone one of several gentle comic rebukes.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands lart
+;
+; LART for Heydrun
+;
+;   /lart <nick>   an attitude readjustment, one of several, as IRC bots have long done
+;
+; @@ in a line is who it's for.
+
+on LOAD {
+  set %lart_lines $list()
+  push %lart_lines applies the luser attitude readjustment tool to @@
+  push %lart_lines hands @@ a printed copy of the RFC and waits
+  push %lart_lines points @@ at the FAQ, slowly
+  push %lart_lines gives @@ a firm talking-to about netiquette
+  push %lart_lines sets @@'s caps lock key on fire
+  push %lart_lines makes @@ read the topic out loud, twice
+}
+
+alias lart {
+  if ($len($1) == 0) {
+    echo -a Usage: /lart <nick>
+    return
+  }
+  set -l %line $replace($pick(%lart_lines), @@, $1)
+  if ($chan == *server*) { echo -a * $me %line }
+  else { me %line }
+}

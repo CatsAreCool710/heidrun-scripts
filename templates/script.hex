@@ -1,0 +1,16 @@
+; @name NAME
+; @version 1.0.0
+; @description What it does, in one sentence someone deciding whether to install it can follow.
+; @author Your Name
+; @license GPL-3.0-or-later
+; @commands NAME
+;
+; NAME for Heydrun
+;
+;   /NAME   what typing it does
+;
+; Say here anything someone should know: settings to change, what it sends where.
+
+alias NAME {
+  echo -a Hello from NAME!
+}

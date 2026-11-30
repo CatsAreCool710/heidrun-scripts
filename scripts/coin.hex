@@ -1,0 +1,18 @@
+; @name coin
+; @version 1.0.0
+; @description Flip a coin with /coin: heads or tails, as an action in the channel.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands coin
+;
+; Coin flip for Heydrun
+;
+;   /coin   flips a coin: heads or tails
+;
+; Sent to the channel or query you type it in; in the server buffer you see it yourself.
+
+alias coin {
+  set -l %line flips a coin: $iif($rand(2) == 0, heads, tails)
+  if ($chan == *server*) { echo -a * $me %line }
+  else { me %line }
+}

@@ -1,0 +1,34 @@
+; @name wide
+; @version 1.0.0
+; @description Send ｆｕｌｌｗｉｄｔｈ text with /wide; $wide_text(text) for other scripts.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands wide
+;
+; Fullwidth text for Heydrun
+;
+;   /wide <text>   ｆｕｌｌｗｉｄｔｈ
+
+alias wide {
+  if ($len($1-) == 0) {
+    echo -a Usage: /wide <text>
+    return
+  }
+  set -l %line $wide_text($1-)
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}
+
+alias wide_text {
+  set -l %s $1-
+  set -l %out
+  set -l %i 0
+  while (%i < $len(%s)) {
+    set -l %a $asc($substr(%s, %i, 1))
+    if (%a >= 33 && %a <= 126) { set -l %a $calc(%a + 65248) }
+    elseif (%a == 32) { set -l %a 12288 }
+    set -l %out %out$chr(%a)
+    inc %i
+  }
+  return %out
+}

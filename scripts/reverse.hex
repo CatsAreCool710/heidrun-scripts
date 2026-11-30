@@ -1,0 +1,31 @@
+; @name reverse
+; @version 1.0.0
+; @description Send text backwards with /reverse; $reverse_text(text) for other scripts.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands reverse
+;
+; Reverse for Heydrun
+;
+;   /reverse <text>   sends it backwards
+
+alias reverse {
+  if ($len($1-) == 0) {
+    echo -a Usage: /reverse <text>
+    return
+  }
+  set -l %line $reverse_text($1-)
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}
+
+alias reverse_text {
+  set -l %s $1-
+  set -l %out
+  set -l %i $len(%s)
+  while (%i > 0) {
+    dec %i
+    set -l %out %out$substr(%s, %i, 1)
+  }
+  return %out
+}

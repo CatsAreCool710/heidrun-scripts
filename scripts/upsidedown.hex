@@ -1,0 +1,40 @@
+; @name upsidedown
+; @version 1.0.0
+; @description Send text upside down with /upsidedown, read from the other end; $upsidedown_text(text) for other scripts.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands upsidedown
+;
+; Upside-down text for Heydrun
+;
+;   /upsidedown <text>   upside down: reversed, each letter turned over
+
+on LOAD {
+  ; Each character in %upsidedown_from becomes the one at the same place in %upsidedown_to.
+  set %upsidedown_from abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ()[]?!.,'_&
+  set %upsidedown_to ɐqɔpǝɟƃɥıɾʞlɯuodbɹsʇnʌʍxʎz∀ξↃ◖ƎℲ⅁HIſ⋊ꞀWᴎOԀΌᴚS⊥∩ɅMX⅄Z)(][¿¡˙',‾⅋
+}
+
+alias upsidedown {
+  if ($len($1-) == 0) {
+    echo -a Usage: /upsidedown <text>
+    return
+  }
+  set -l %line $upsidedown_text($1-)
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}
+
+alias upsidedown_text {
+  set -l %s $1-
+  set -l %out
+  set -l %i $len(%s)
+  while (%i > 0) {
+    dec %i
+    set -l %c $substr(%s, %i, 1)
+    set -l %k $indexof(%upsidedown_from, %c)
+    if (%k >= 0) { set -l %c $substr(%upsidedown_to, %k, 1) }
+    set -l %out %out%c
+  }
+  return %out
+}

@@ -1,0 +1,20 @@
+; @name banhammer
+; @version 1.0.0
+; @description A joke, as Textual had it: /banhammer gets out the ban hammer for someone. Nobody is banned.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands banhammer
+;
+; Ban hammer for Heydrun
+;
+;   /banhammer <nick>   gets out the ban hammer for them: only a joke, nobody is banned
+
+alias banhammer {
+  if ($len($1) == 0) {
+    echo -a Usage: /banhammer <nick>
+    return
+  }
+  set -l %line gets out the ban hammer for $1! ┠▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
+  if ($chan == *server*) { echo -a * $me %line }
+  else { me %line }
+}

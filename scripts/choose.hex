@@ -1,0 +1,27 @@
+; @name choose
+; @version 1.0.0
+; @description Let /choose pick one of your options, separated by commas or the word or: /choose pizza, curry or noodles.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands choose
+;
+; Choose for Heydrun
+;
+;   /choose a, b or c   picks one of them
+;
+; Sent to the channel or query you type it in; in the server buffer you see it yourself.
+
+alias choose {
+  set -l %options $split($replace($1-, " or ", ","), ",")
+  set -l %kept $list()
+  foreach %o %options {
+    if ($len($trim(%o)) > 0) { push %kept $trim(%o) }
+  }
+  if ($len(%kept) < 2) {
+    echo -a Usage: /choose pizza, curry or noodles
+    return
+  }
+  set -l %line I choose: $pick(%kept)
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}

@@ -1,0 +1,37 @@
+; @name mock
+; @version 1.0.0
+; @description Send aLtErNaTiNg CaSe text with /mock; $mock_text(text) for other scripts.
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands mock
+;
+; Mocking text for Heydrun
+;
+;   /mock <text>   aLtErNaTiNg CaSe
+
+alias mock {
+  if ($len($1-) == 0) {
+    echo -a Usage: /mock <text>
+    return
+  }
+  set -l %line $mock_text($1-)
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}
+
+alias mock_text {
+  set -l %s $1-
+  set -l %out
+  set -l %i 0
+  set -l %n 0
+  while (%i < $len(%s)) {
+    set -l %c $substr(%s, %i, 1)
+    if ($lower(%c) !== $upper(%c)) {
+      set -l %c $iif($calc(%n % 2) == 0, $lower(%c), $upper(%c))
+      inc %n
+    }
+    set -l %out %out%c
+    inc %i
+  }
+  return %out
+}
