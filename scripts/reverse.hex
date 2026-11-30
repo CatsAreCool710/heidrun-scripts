@@ -1,6 +1,7 @@
 ; @name reverse
 ; @version 1.0.0
 ; @description Send text backwards with /reverse; $reverse_text(text) for other scripts.
+; @category text
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands reverse

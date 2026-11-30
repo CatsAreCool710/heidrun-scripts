@@ -1,6 +1,7 @@
 ; @name rainbow
 ; @version 1.0.0
 ; @description Send text with each letter in the next colour with /rainbow; $rainbow_text(text) for other scripts.
+; @category text
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands rainbow

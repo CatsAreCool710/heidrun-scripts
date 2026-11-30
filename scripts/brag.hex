@@ -1,6 +1,7 @@
 ; @name brag
 ; @version 1.0.0
 ; @description Brag about how many channels and networks you're on, and how many people you have power over as op, halfop or voice.
+; @category fun
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands brag

@@ -1,6 +1,7 @@
 ; @name translate
 ; @version 1.0.0
 ; @description Translates lines in a language you don't read as they arrive, through a LibreTranslate server you choose; /tr translates any line.
+; @category tools
 ; @author J Samuel (HexDroid)
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later

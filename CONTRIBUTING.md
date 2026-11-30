@@ -39,11 +39,11 @@ Every script starts with its metadata, one `; @key value` comment a line, before
 | `@description` | required | one sentence, at most 200 characters, shown in Heydrun and on the site |
 | `@author` | required | a line for each author; keep the original author when you update someone's script |
 | `@license` | required | an open-source licence, by SPDX id: GPL-3.0-or-later, MIT, Apache-2.0, BSD-3-Clause and the others `lint` lists |
+| `@category` | required | what it is, one or more of: `fun`, `games`, `text` (text effects), `tools`, `channel` (channel moderation), `media` (music and media); Browse scripts and the site group scripts by it |
 | `@commands` | if any | the commands it adds, without the slash |
 | `@uses` | if any | what it reaches beyond Heydrun: `http` (the internet), `files` (a file you pick), `notify` (notifications), `raw` (raw IRC lines), `age` (encrypted game messages) |
 | `@homepage` | optional | where to read more |
 | `@minheydrun` | optional | the oldest Heydrun version it works with |
-| `@game` | optional | marks it as a game |
 | `@option` | optional | an option on the Scripts screen and in `/set`: `; @option %name on Label` (a switch, `on` or `off`), `number=5` (a number) or `text="Hello"` (text), then its label |
 | `@help` | optional | what one of its commands does, for `/help`: `; @help mycmd What it does`; a line a command |
 

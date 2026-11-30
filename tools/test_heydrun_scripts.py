@@ -14,6 +14,7 @@ import heydrun_scripts as hs  # noqa: E402
 GOOD = """; @name hello
 ; @version 1.0.0
 ; @description Says hello.
+; @category fun
 ; @author Someone
 ; @license MIT
 ; @commands hello
@@ -83,6 +84,18 @@ class LintTest(unittest.TestCase):
         errors, _ = self.problems(GOOD.replace("\n", "\r\n"))
         self.assertIn("has Windows line endings; use LF", errors)
 
+    def test_a_category_is_needed_and_from_the_list(self):
+        errors, _ = self.problems(GOOD.replace("; @category fun\n", ""))
+        self.assertTrue(any(e.startswith("has no @category") for e in errors), errors)
+        errors, _ = self.problems(GOOD.replace("@category fun", "@category silly"))
+        self.assertTrue(any(e.startswith("@category silly isn't one of") for e in errors), errors)
+        errors, _ = self.problems(GOOD.replace("@category fun", "@category fun games"))
+        self.assertEqual([], errors)
+
+    def test_game_is_a_category_now(self):
+        errors, _ = self.problems(GOOD.replace("; @commands", "; @game\n; @commands"))
+        self.assertIn("has @game; say @category games instead", errors)
+
     def test_too_big(self):
         errors, _ = self.problems(GOOD + ";" * hs.MAX_BYTES)
         self.assertTrue(any("the most is" in e for e in errors))
@@ -107,6 +120,8 @@ class BuildTest(unittest.TestCase):
                              (e["name"], e["version"], e["authors"], e["license"], e["commands"]))
             import hashlib
             self.assertEqual(hashlib.sha256(GOOD.encode()).hexdigest(), e["sha256"])
+            self.assertEqual(["fun"], e["categories"])
+            self.assertNotIn("game", e)
             self.assertTrue((pathlib.Path(out) / "scripts" / "hello.hex").exists())
             self.assertTrue((pathlib.Path(out) / "hello" / "index.html").exists())
 

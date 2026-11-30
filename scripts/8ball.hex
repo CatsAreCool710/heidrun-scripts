@@ -1,6 +1,7 @@
 ; @name 8ball
 ; @version 1.0.0
 ; @description Ask the magic 8-ball a question, and it answers in the channel with one of its twenty classic replies.
+; @category fun
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands 8ball

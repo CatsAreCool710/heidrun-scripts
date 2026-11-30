@@ -1,6 +1,7 @@
 ; @name NAME
 ; @version 1.0.0
 ; @description What it does, in one sentence someone deciding whether to install it can follow.
+; @category fun
 ; @author Your Name
 ; @license GPL-3.0-or-later
 ; @commands NAME

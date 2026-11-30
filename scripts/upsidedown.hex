@@ -1,6 +1,7 @@
 ; @name upsidedown
 ; @version 1.0.0
 ; @description Send text upside down with /upsidedown, read from the other end; $upsidedown_text(text) for other scripts.
+; @category text
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands upsidedown

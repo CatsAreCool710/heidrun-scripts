@@ -1,6 +1,7 @@
 ; @name banhammer
 ; @version 1.0.0
 ; @description A joke: /banhammer gets out the ban hammer for someone. Nobody is banned.
+; @category channel
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands banhammer

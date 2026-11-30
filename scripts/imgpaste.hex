@@ -1,6 +1,7 @@
 ; @name imgpaste
 ; @version 1.0.0
 ; @description Pick an image and upload it to a Paste site, then send the link to the channel or keep it to yourself.
+; @category media
 ; @author J Samuel (HexDroid)
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later

@@ -19,7 +19,8 @@ writes it from the scripts' headers, so you never write it by hand.
    "license": "MIT",
    "commands": ["hello"],
    "uses": [],
-   "game": false,
+   "categories": ["fun"],
+   "help": { "hello": "Says hello to the channel" },
    "options": [],
    "path": "scripts/hello.hex",
    "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
@@ -49,7 +50,8 @@ Each script:
 | `license` | required | an SPDX identifier |
 | `commands` | | the commands it adds |
 | `uses` | | what it reaches beyond Heydrun: `http`, `files`, `notify`, `raw`, `age`; Heydrun shows these before installing |
-| `game` | | true for a game |
+| `categories` | | what it is, one or more of `fun`, `games`, `text` (text effects), `tools`, `channel` (channel moderation) and `media` (music and media); Browse scripts groups and filters by them |
+| `help` | | what each command does, by command, from its `@help` lines |
 | `options` | | its switches: `name`, `label`, `on` |
 | `path` | required | where the script is, relative to `index.json` |
 | `sha256` | required | of the script file, as it's served; Heydrun won't install a script that doesn't match |

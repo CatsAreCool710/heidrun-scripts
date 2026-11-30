@@ -1,6 +1,7 @@
 ; @name trout
 ; @version 1.0.0
 ; @description The classic: /trout slaps someone around a bit with a large trout.
+; @category fun
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands trout

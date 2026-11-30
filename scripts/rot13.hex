@@ -1,6 +1,7 @@
 ; @name rot13
 ; @version 1.0.0
 ; @description Send text in rot13 with /rot13, letters turned 13 places so a spoiler isn't read by accident; $rot13_text(text) for other scripts.
+; @category text
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands rot13

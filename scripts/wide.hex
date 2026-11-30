@@ -1,6 +1,7 @@
 ; @name wide
 ; @version 1.0.0
 ; @description Send ｆｕｌｌｗｉｄｔｈ text with /wide; $wide_text(text) for other scripts.
+; @category text
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands wide

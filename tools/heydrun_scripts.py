@@ -29,7 +29,16 @@ MAX_BYTES = 64 * 1024
 NAME = re.compile(r"^[a-z0-9_]{1,32}$")
 VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 REQUIRED = ["name", "version", "description", "author", "license"]
-KNOWN = set(REQUIRED) | {"commands", "uses", "homepage", "game", "option", "help", "minheydrun"}
+KNOWN = set(REQUIRED) | {"category", "commands", "uses", "homepage", "option", "help", "minheydrun"}
+# What a script is, as `@category` names it, and how it's shown; a script can be in more than one.
+CATEGORIES = {
+    "fun": "Fun",
+    "games": "Games",
+    "text": "Text effects",
+    "tools": "Tools",
+    "channel": "Channel moderation",
+    "media": "Music and media",
+}
 # An option: a switch (on or off), a number (number=5) or text (text="Hello"), then its label.
 OPTION = re.compile(r'^%?[A-Za-z_]\w*\s+(on|off|number=-?\d+|text(="[^"]*")?)\s+\S', re.I)
 # Only open-source licences, by SPDX id.
@@ -106,7 +115,9 @@ def entry(path):
         "license": one(meta, "license"),
         "commands": words(meta, "commands"),
         "uses": words(meta, "uses"),
-        "game": "game" in meta,
+        "categories": [c for c in words(meta, "category") if c in CATEGORIES],
+        # What each command does, by command, from its @help.
+        "help": {h.split(" ", 1)[0].lstrip("/"): h.split(" ", 1)[1].strip() for h in meta.get("help", []) if " " in h.strip()},
         "options": options,
         "path": "scripts/" + path.name,
         "sha256": hashlib.sha256(raw).hexdigest(),
@@ -144,8 +155,16 @@ def lint_file(path):
         if not meta.get(key) or not meta[key][0]:
             errors.append(f"has no @{key}")
     for key in meta:
-        if key not in KNOWN:
+        if key == "game":
+            errors.append("has @game; say @category games instead")
+        elif key not in KNOWN:
             errors.append(f"has @{key}, which isn't a metadata key")
+    cats = words(meta, "category")
+    if not cats:
+        errors.append(f"has no @category; one or more of: {', '.join(CATEGORIES)}")
+    for c in cats:
+        if c not in CATEGORIES:
+            errors.append(f"@category {c} isn't one of: {', '.join(CATEGORIES)}")
     for key in ("name", "version", "description", "license", "homepage", "minheydrun"):
         if len(meta.get(key, [])) > 1:
             errors.append(f"has @{key} more than once")
@@ -385,6 +404,7 @@ def build(out, css_href=None, home="../"):
                 f"<dt>Version</dt><dd>{esc(e['version'])}</dd>\n"
                 f"<dt>By</dt><dd>{esc(', '.join(e['authors']))}</dd>\n"
                 f"<dt>Licence</dt><dd>{esc(e['license'])}</dd>\n"
+                f"<dt>Category</dt><dd>{esc(', '.join(CATEGORIES[c] for c in e['categories']))}</dd>\n"
                 f"<dt>Commands</dt><dd>{cmds}</dd>\n</dl>\n"
                 f"<h2>What it uses</h2>\n{uses_list(e)}\n"
                 + (f"<h2>Options</h2>\n<ul>" + "".join(f"<li>{esc(o['label'])}, {'on' if o['on'] else 'off'} to start with</li>" for o in e["options"]) + "</ul>\n" if e["options"] else "")
@@ -396,11 +416,16 @@ def build(out, css_href=None, home="../"):
     removed = json.loads(REMOVED.read_text(encoding="utf-8")) if REMOVED.exists() else []
     index = {"format": 1, "scripts": entries, "removed": removed}
     (out / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    items = "\n".join(f"<li><a href=\"{esc(e['name'])}/\">{esc(e['name'])}</a>: {esc(e['description'])}</li>" for e in entries)
+    # Under a heading for each category, in the order they're listed; a script in two is under both.
+    def items_in(c):
+        return "\n".join(f"<li><a href=\"{esc(e['name'])}/\">{esc(e['name'])}</a>: {esc(e['description'])}</li>"
+                         for e in entries if c in e["categories"])
+    items = "\n".join(f"<h3>{esc(label)}</h3>\n<ul>\n{items_in(c)}\n</ul>" for c, label in CATEGORIES.items()
+                      if any(c in e["categories"] for e in entries))
     body = (f"<h1>Heydrun scripts</h1>\n<p>Scripts add commands and features to Heydrun: games, text effects, translations and more. "
             f"Each is checked before it's added, runs in Heydrun's sandbox, and says what it reaches beyond Heydrun, "
             f"such as the internet.</p>\n<h2>Installing</h2>\n{INSTALL}\n"
-            f"<h2>All {len(entries)} scripts</h2>\n<ul>\n{items}\n</ul>\n"
+            f"<h2>All {len(entries)} scripts</h2>\n{items}\n"
             f"<h2>Writing your own</h2>\n<p>See <a href=\"{esc(home)}docs/scripting/\">Heydrun's scripting guide</a>, "
             f"then send yours by pull request to <a href=\"https://github.com/CatsAreCool710/heydrun-scripts\">heydrun-scripts</a>.</p>\n")
     (out / "index.html").write_text(page("Heydrun scripts", "Scripts for Heydrun, an accessible IRC client for Android.", body, 0, css_href, home, current=True), encoding="utf-8")

@@ -1,6 +1,7 @@
 ; @name uptime
 ; @version 1.0.0
 ; @description Say how long your phone has been on, with /uptime.
+; @category tools
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands uptime

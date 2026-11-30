@@ -1,6 +1,7 @@
 ; @name lart
 ; @version 1.0.0
 ; @description The luser attitude readjustment tool: /lart gives someone one of several gentle comic rebukes.
+; @category fun
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands lart

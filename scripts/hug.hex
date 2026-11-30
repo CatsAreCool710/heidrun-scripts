@@ -1,6 +1,7 @@
 ; @name hug
 ; @version 1.0.0
 ; @description Give someone a hug with /hug.
+; @category fun
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands hug
