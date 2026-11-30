@@ -1,6 +1,6 @@
 # Heydrun scripts
 
-Scripts for [Heydrun](https://dev.terrible.fail/heydrun), the accessible IRC client for Android: games,
+Scripts for [Heydrun](https://dev.terrible.fail/heydrun), an accessible IRC client for Android: games,
 text effects, translations and more. Browse them at
 [dev.terrible.fail/heydrun/scripts](https://dev.terrible.fail/heydrun/scripts/).
 

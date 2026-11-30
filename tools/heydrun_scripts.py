@@ -403,7 +403,7 @@ def build(out, css_href=None, home="../"):
             f"<h2>All {len(entries)} scripts</h2>\n<ul>\n{items}\n</ul>\n"
             f"<h2>Writing your own</h2>\n<p>See <a href=\"{esc(home)}docs/scripting/\">Heydrun's scripting guide</a>, "
             f"then send yours by pull request to <a href=\"https://github.com/CatsAreCool710/heydrun-scripts\">heydrun-scripts</a>.</p>\n")
-    (out / "index.html").write_text(page("Heydrun scripts", "Scripts for Heydrun, the accessible IRC client for Android.", body, 0, css_href, home, current=True), encoding="utf-8")
+    (out / "index.html").write_text(page("Heydrun scripts", "Scripts for Heydrun, an accessible IRC client for Android.", body, 0, css_href, home, current=True), encoding="utf-8")
     print(f"Built {len(entries)} scripts into {out}")
     return 0
 
