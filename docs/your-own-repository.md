@@ -7,8 +7,10 @@ by default; your own repository is yours to run.
 
 ## Making one
 
-1. On GitHub, open heydrun-scripts and choose **Use this template**, or copy this repository any
-   other way. Keep `tools/`, `templates/`, `docs/` and the workflow; replace `scripts/` with yours.
+1. On GitHub, open [heydrun-scripts-template](https://github.com/CatsAreCool710/heydrun-scripts-template)
+   and choose **Use this template**. It has the tool, the checks and the publishing workflow, and an
+   empty `scripts/` for yours. It's made from this repository by `python tools/make_template.py`, so
+   the two stay alike.
 2. Write scripts as [CONTRIBUTING.md](../CONTRIBUTING.md) describes, starting each with
    `python tools/heydrun_scripts.py new <name>`, and check them with `lint`.
 3. Publish the catalogue somewhere that serves files over HTTPS:
