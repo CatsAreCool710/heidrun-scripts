@@ -28,7 +28,7 @@ REMOVED = ROOT / "removed.json"
 MAX_BYTES = 64 * 1024
 NAME = re.compile(r"^[a-z0-9_]{1,32}$")
 VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
-REQUIRED = ["name", "version", "description", "author", "license"]
+REQUIRED = ["name", "version", "summary", "description", "author", "license"]
 KNOWN = set(REQUIRED) | {"category", "commands", "uses", "homepage", "option", "help", "minheydrun"}
 # What a script is, as `@category` names it, and how it's shown; a script can be in more than one.
 CATEGORIES = {
@@ -110,6 +110,7 @@ def entry(path):
     e = {
         "name": one(meta, "name"),
         "version": one(meta, "version"),
+        "summary": one(meta, "summary"),
         "description": one(meta, "description"),
         "authors": meta.get("author", []),
         "license": one(meta, "license"),
@@ -165,7 +166,7 @@ def lint_file(path):
     for c in cats:
         if c not in CATEGORIES:
             errors.append(f"@category {c} isn't one of: {', '.join(CATEGORIES)}")
-    for key in ("name", "version", "description", "license", "homepage", "minheydrun"):
+    for key in ("name", "version", "summary", "description", "license", "homepage", "minheydrun"):
         if len(meta.get(key, [])) > 1:
             errors.append(f"has @{key} more than once")
     name = one(meta, "name")
@@ -176,6 +177,11 @@ def lint_file(path):
     version = one(meta, "version")
     if version and not VERSION.match(version):
         errors.append(f"@version {version} isn't major.minor.patch, such as 1.0.0")
+    summary = one(meta, "summary")
+    if summary and len(summary) > 60:
+        errors.append(f"@summary is {len(summary)} characters; the most is 60")
+    if summary and summary.endswith("."):
+        warnings.append("@summary ends with a full stop; it's a phrase, shown after the name")
     desc = one(meta, "description")
     if desc and len(desc) > 200:
         errors.append(f"@description is {len(desc)} characters; the most is 200")
@@ -418,7 +424,7 @@ def build(out, css_href=None, home="../"):
     (out / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     # Under a heading for each category, in the order they're listed; a script in two is under both.
     def items_in(c):
-        return "\n".join(f"<li><a href=\"{esc(e['name'])}/\">{esc(e['name'])}</a>: {esc(e['description'])}</li>"
+        return "\n".join(f"<li><a href=\"{esc(e['name'])}/\">{esc(e['name'])}</a>: {esc(e['summary'])}</li>"
                          for e in entries if c in e["categories"])
     items = "\n".join(f"<h3>{esc(label)}</h3>\n<ul>\n{items_in(c)}\n</ul>" for c, label in CATEGORIES.items()
                       if any(c in e["categories"] for e in entries))

@@ -1,5 +1,6 @@
 ; @name choose
-; @version 1.0.0
+; @version 1.0.1
+; @summary Let it pick one of your options
 ; @description Let /choose pick one of your options, separated by commas or the word or: /choose pizza, curry or noodles.
 ; @category fun
 ; @author Heydrun contributors

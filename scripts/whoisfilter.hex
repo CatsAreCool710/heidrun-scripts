@@ -1,5 +1,6 @@
 ; @name whoisfilter
-; @version 1.0.0
+; @version 1.0.1
+; @summary Hide the WHOIS lines you don't want
 ; @description Hides the WHOIS reply lines you don't want, and leaves the rest alone.
 ; @category tools
 ; @author J Samuel (HexDroid)

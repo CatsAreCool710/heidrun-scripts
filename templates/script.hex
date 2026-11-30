@@ -1,5 +1,6 @@
 ; @name NAME
 ; @version 1.0.0
+; @summary A short phrase, at most 60 characters
 ; @description What it does, in one sentence someone deciding whether to install it can follow.
 ; @category fun
 ; @author Your Name

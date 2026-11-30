@@ -1,5 +1,6 @@
 ; @name 8ball
-; @version 1.0.0
+; @version 1.0.1
+; @summary Ask the magic 8-ball a question
 ; @description Ask the magic 8-ball a question, and it answers in the channel with one of its twenty classic replies.
 ; @category fun
 ; @author Heydrun contributors

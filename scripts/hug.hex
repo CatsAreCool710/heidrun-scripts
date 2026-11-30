@@ -1,5 +1,6 @@
 ; @name hug
-; @version 1.0.0
+; @version 1.0.1
+; @summary Give someone a hug
 ; @description Give someone a hug with /hug.
 ; @category fun
 ; @author Heydrun contributors

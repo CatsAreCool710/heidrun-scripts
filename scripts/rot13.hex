@@ -1,5 +1,6 @@
 ; @name rot13
-; @version 1.0.0
+; @version 1.0.1
+; @summary Hide a spoiler with rot13
 ; @description Send text in rot13 with /rot13, letters turned 13 places so a spoiler isn't read by accident; $rot13_text(text) for other scripts.
 ; @category text
 ; @author Heydrun contributors

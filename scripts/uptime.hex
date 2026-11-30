@@ -1,5 +1,6 @@
 ; @name uptime
-; @version 1.0.0
+; @version 1.0.1
+; @summary Say how long your phone has been on
 ; @description Say how long your phone has been on, with /uptime.
 ; @category tools
 ; @author Heydrun contributors

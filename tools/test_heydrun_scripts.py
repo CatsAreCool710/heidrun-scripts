@@ -13,6 +13,7 @@ import heydrun_scripts as hs  # noqa: E402
 
 GOOD = """; @name hello
 ; @version 1.0.0
+; @summary Say hello
 ; @description Says hello.
 ; @category fun
 ; @author Someone

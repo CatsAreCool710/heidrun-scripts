@@ -1,5 +1,6 @@
 ; @name brag
-; @version 1.0.0
+; @version 1.0.1
+; @summary Brag about your channels and power
 ; @description Brag about how many channels and networks you're on, and how many people you have power over as op, halfop or voice.
 ; @category fun
 ; @author Heydrun contributors

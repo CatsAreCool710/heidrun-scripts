@@ -36,6 +36,7 @@ Every script starts with its metadata, one `; @key value` comment a line, before
 |---|---|---|
 | `@name` | required | 1 to 32 of a-z, 0-9 and `_`, the same as the file name without `.hex` |
 | `@version` | required | major.minor.patch, such as `1.0.0`; raise it with every change |
+| `@summary` | required | a short phrase, at most 60 characters and with no full stop, shown after the name in Browse scripts and on the site's list, such as `Roll dice, such as 2d6` |
 | `@description` | required | one sentence, at most 200 characters, shown in Heydrun and on the site |
 | `@author` | required | a line for each author; keep the original author when you update someone's script |
 | `@license` | required | an open-source licence, by SPDX id: GPL-3.0-or-later, MIT, Apache-2.0, BSD-3-Clause and the others `lint` lists |

@@ -1,5 +1,6 @@
 ; @name coin
-; @version 1.0.0
+; @version 1.0.1
+; @summary Flip a coin: heads or tails
 ; @description Flip a coin with /coin: heads or tails, as an action in the channel.
 ; @category fun
 ; @author Heydrun contributors

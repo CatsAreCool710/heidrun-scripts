@@ -14,6 +14,7 @@ writes it from the scripts' headers, so you never write it by hand.
   {
    "name": "hello",
    "version": "1.0.0",
+   "summary": "Say hello",
    "description": "Says hello.",
    "authors": ["Someone"],
    "license": "MIT",
@@ -45,6 +46,7 @@ Each script:
 |---|---|---|
 | `name` | required | 1 to 32 of a-z, 0-9 and `_`; installed as `<name>.hex` |
 | `version` | required | major.minor.patch; Heydrun offers an update when it's higher than the one installed |
+| `summary` | required | a short phrase, at most 60 characters, shown after the name in Browse scripts' list and on the site |
 | `description` | required | one sentence |
 | `authors` | required | a list |
 | `license` | required | an SPDX identifier |

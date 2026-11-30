@@ -1,5 +1,6 @@
 ; @name emotes
-; @version 1.0.0
+; @version 1.0.1
+; @summary Shrug, table flip and other emotes
 ; @description The emotes everyone knows: /shrug, /tableflip, /unflip, /lenny and /disapprove, with any text you add before them.
 ; @category text
 ; @author Heydrun contributors

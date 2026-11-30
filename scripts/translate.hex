@@ -1,5 +1,6 @@
 ; @name translate
-; @version 1.0.0
+; @version 1.0.1
+; @summary Translate lines you can't read
 ; @description Translates lines in a language you don't read as they arrive, through a LibreTranslate server you choose; /tr translates any line.
 ; @category tools
 ; @author J Samuel (HexDroid)

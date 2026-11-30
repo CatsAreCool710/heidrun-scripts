@@ -1,5 +1,6 @@
 ; @name mock
-; @version 1.0.0
+; @version 1.0.1
+; @summary aLtErNaTiNg CaSe text
 ; @description Send aLtErNaTiNg CaSe text with /mock; $mock_text(text) for other scripts.
 ; @category text
 ; @author Heydrun contributors

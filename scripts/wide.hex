@@ -1,5 +1,6 @@
 ; @name wide
-; @version 1.0.0
+; @version 1.0.1
+; @summary ｆｕｌｌｗｉｄｔｈ text
 ; @description Send ｆｕｌｌｗｉｄｔｈ text with /wide; $wide_text(text) for other scripts.
 ; @category text
 ; @author Heydrun contributors
