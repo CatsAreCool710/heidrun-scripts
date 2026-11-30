@@ -29,7 +29,9 @@ MAX_BYTES = 64 * 1024
 NAME = re.compile(r"^[a-z0-9_]{1,32}$")
 VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 REQUIRED = ["name", "version", "description", "author", "license"]
-KNOWN = set(REQUIRED) | {"commands", "uses", "homepage", "game", "option", "minheydrun"}
+KNOWN = set(REQUIRED) | {"commands", "uses", "homepage", "game", "option", "help", "minheydrun"}
+# An option: a switch (on or off), a number (number=5) or text (text="Hello"), then its label.
+OPTION = re.compile(r'^%?[A-Za-z_]\w*\s+(on|off|number=-?\d+|text(="[^"]*")?)\s+\S', re.I)
 # Only open-source licences, by SPDX id.
 LICENSES = {
     "GPL-2.0-or-later", "GPL-3.0-only", "GPL-3.0-or-later", "LGPL-2.1-or-later", "LGPL-3.0-or-later",
@@ -87,9 +89,15 @@ def entry(path):
     meta = parse(text)
     options = []
     for o in meta.get("option", []):
-        m = re.match(r"^%?([A-Za-z_]\w*)\s+(on|off)\s+(.+)$", o, re.I)
+        m = re.match(r'^%?([A-Za-z_]\w*)\s+(on|off|number=(-?\d+)|text(?:="([^"]*)")?)\s+(.+)$', o, re.I)
         if m:
-            options.append({"name": m.group(1), "label": m.group(3).strip(), "on": m.group(2).lower() == "on"})
+            kind = "number" if m.group(2).lower().startswith("number") else "text" if m.group(2).lower().startswith("text") else "switch"
+            entry_o = {"name": m.group(1), "label": m.group(5).strip(), "kind": kind}
+            if kind == "switch":
+                entry_o["on"] = m.group(2).lower() == "on"
+            else:
+                entry_o["value"] = m.group(3) if kind == "number" else (m.group(4) or "")
+            options.append(entry_o)
     e = {
         "name": one(meta, "name"),
         "version": one(meta, "version"),
@@ -165,6 +173,15 @@ def lint_file(path):
             errors.append(f"uses {u} without saying so: add it to @uses")
         if u in declared and not found:
             warnings.append(f"says @uses {u}, but nothing in it seems to")
+    for o in meta.get("option", []):
+        if not OPTION.match(o):
+            errors.append(f"@option {o} isn't %name, then on, off, number=5 or text=\"...\", then its label")
+    for h in meta.get("help", []):
+        cmd = h.split(" ", 1)[0].lstrip("/")
+        if not h.strip() or " " not in h.strip():
+            errors.append(f"@help {h} needs the command, then what it does")
+        elif cmd not in words(meta, "commands"):
+            errors.append(f"@help is for /{cmd}, which isn't in @commands")
     for c in words(meta, "commands"):
         if not re.search(r"(?m)^\s*alias\s+" + re.escape(c) + r"\b", code):
             errors.append(f"@commands names {c}, but it has no alias {c}")

@@ -44,7 +44,8 @@ Every script starts with its metadata, one `; @key value` comment a line, before
 | `@homepage` | optional | where to read more |
 | `@minheydrun` | optional | the oldest Heydrun version it works with |
 | `@game` | optional | marks it as a game |
-| `@option` | optional | a switch on the Scripts screen: `; @option %name on Label`, see the scripting guide |
+| `@option` | optional | an option on the Scripts screen and in `/set`: `; @option %name on Label` (a switch, `on` or `off`), `number=5` (a number) or `text="Hello"` (text), then its label |
+| `@help` | optional | what one of its commands does, for `/help`: `; @help mycmd What it does`; a line a command |
 
 Heydrun shows `@uses` before anyone installs the script, and `lint` fails a script that uses
 something without saying so.
