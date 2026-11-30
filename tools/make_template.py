@@ -117,7 +117,7 @@ def main(argv: list[str]) -> int:
     (out / "templates/pages.yml").write_bytes((ROOT / "templates/pages.yml").read_bytes())
     (out / "scripts").mkdir()
     (out / "scripts/.gitkeep").write_text("", encoding="utf-8")
-    (out / "removed.json").write_text("[]\n", encoding="utf-8")
+    (out / "removed.json").write_text("[]\n", encoding="utf-8", newline="\n")
     (out / "README.md").write_text(README, encoding="utf-8", newline="\n")
     (out / ".github/CODEOWNERS").write_text(CODEOWNERS, encoding="utf-8", newline="\n")
     print(f"Wrote the template to {out}")
