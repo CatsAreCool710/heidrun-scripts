@@ -31,7 +31,7 @@ jobs:
       - name: Build the catalogue
         run: python tools/heydrun_scripts.py build _site
 
-  # Each script loaded in Heydrun's own engine, as irssi's checks load each in irssi.
+  # Each script loaded in Heydrun's own engine, so one that doesn't load is caught here.
   load:
     runs-on: ubuntu-latest
     steps:

@@ -1,13 +1,13 @@
 ; @name brag
 ; @version 1.0.0
-; @description Textual's brag: how many channels and networks you're on, and how many people you have power over as op, halfop or voice.
+; @description Brag about how many channels and networks you're on, and how many people you have power over as op, halfop or voice.
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands brag
 ;
 ; Brag for Heydrun
 ;
-;   /brag   your channels, networks and power, as Textual said it
+;   /brag   your channels, networks and power
 ;
 ; Counted on every network you're connected to, by your nick on the network you type it on.
 

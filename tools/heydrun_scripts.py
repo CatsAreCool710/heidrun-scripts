@@ -12,7 +12,7 @@ Plain Python 3, no packages, so it runs the same on a contributor's computer and
         [--css-href ../style.css] [--home ../]           to share the Heydrun site's stylesheet
 
 The metadata is a block of `; @key value` comments at the top of each script, before any code,
-as irssi's %IRSSI and WeeChat's register() keep theirs in the script itself. See CONTRIBUTING.md.
+so it travels with the script itself. See CONTRIBUTING.md.
 """
 import hashlib
 import html
@@ -227,7 +227,7 @@ def lint_removed(names):
 
 
 def lint_change(base):
-    """A pull request's rules, as irssi's and WeeChat's: one script, its version raised."""
+    """A pull request's rules: one script, its version raised."""
     changed = [l for l in git("diff", "--name-only", f"{base}...HEAD", "--", "scripts").splitlines() if l.strip()]
     bad = False
     if len(changed) > 1:

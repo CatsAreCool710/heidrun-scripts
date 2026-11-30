@@ -1,6 +1,6 @@
 ; @name emotes
 ; @version 1.0.0
-; @description The emotes everyone knows: /shrug, /tableflip, /unflip, /lenny and /disapprove, with any text you add before them, as Discord does.
+; @description The emotes everyone knows: /shrug, /tableflip, /unflip, /lenny and /disapprove, with any text you add before them.
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands shrug tableflip unflip lenny disapprove

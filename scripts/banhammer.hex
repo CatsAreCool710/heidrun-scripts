@@ -1,6 +1,6 @@
 ; @name banhammer
 ; @version 1.0.0
-; @description A joke, as Textual had it: /banhammer gets out the ban hammer for someone. Nobody is banned.
+; @description A joke: /banhammer gets out the ban hammer for someone. Nobody is banned.
 ; @author Heydrun contributors
 ; @license GPL-3.0-or-later
 ; @commands banhammer

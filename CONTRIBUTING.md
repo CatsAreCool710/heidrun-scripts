@@ -1,7 +1,7 @@
 # Contributing a script
 
-Thank you for adding to Heydrun. These rules are adapted from scripts.irssi.org's and WeeChat's,
-which have kept their script collections working for years.
+Thank you for adding to Heydrun. These rules keep the collection safe and working, script by
+script, as it grows.
 
 ## One script per pull request
 
@@ -57,7 +57,7 @@ python tools/heydrun_scripts.py lint
 
 checks every script's header, licence, size (64 KB at most), line endings and `@uses`. A pull request
 also runs it with `--base`, which checks that only one script changed and its version went up, and
-loads every script in Heydrun's own engine, as irssi's checks load each script in irssi.
+loads every script in Heydrun's own engine.
 
 ## What isn't accepted
 
@@ -85,5 +85,5 @@ Add `"critical": true` for a script that's harmful, so Heydrun warns anyone who 
 
 ## Commit messages
 
-As WeeChat's: `New script myscript: what it does`, `myscript 1.1.0: what changed`, or
+`New script myscript: what it does`, `myscript 1.1.0: what changed`, or
 `Remove myscript: why`.
