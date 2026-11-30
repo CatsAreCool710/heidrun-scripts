@@ -1,0 +1,87 @@
+; @name quote
+; @version 1.0.0
+; @summary Keep a channel's best lines and bring them back
+; @description Keep the lines worth remembering with /quote add, then /quote brings one back at random, /quote 3 the third, and /quote find a word searches them. Each channel has its own.
+; @category fun
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands quote
+; @minheydrun 1.8.3
+; @help quote A quote at random; /quote <n> that one; /quote add <text>; /quote find <word>; /quote del <n>
+;
+; Quote for Heydrun
+;
+;   /quote              one of this channel's quotes, at random
+;   /quote <n>          quote number n
+;   /quote add <text>   keep a quote, such as <alice> it works on my machine
+;   /quote find <word>  the quotes with that word in them, shown to you
+;   /quote del <n>      forget quote number n
+;
+; Kept on your phone, for each channel on each network. Quotes are said where you type
+; /quote; adding, finding and forgetting are shown only to you.
+
+on LOAD {
+  if ($len(%quotes) == 0) { set -p %quotes $list() }
+}
+
+alias quote_text {
+  set -l %q $get(%quotes, $1)
+  return $substr(%q, $calc($indexof(%q, $chr(9)) + 1))
+}
+
+alias quote_say {
+  if ($chan == *server*) { echo -a $1- }
+  else { msg $chan $1- }
+}
+
+alias quote {
+  ; This channel's quotes, as their places in %quotes.
+  set -l %key $network/$lower($chan)$chr(9)
+  set -l %here $list()
+  set -l %i 0
+  while (%i < $len(%quotes)) {
+    if ($left($get(%quotes, %i), $len(%key)) === %key) { push %here %i }
+    inc %i
+  }
+  if ($1 == add) {
+    if ($len($2-) == 0) { echo -a Usage: /quote add <text> | return }
+    push %quotes $network/$lower($chan)$chr(9)$2-
+    set -p %quotes %quotes
+    echo -a Kept as quote $calc($len(%here) + 1).
+    return
+  }
+  if ($1 == find) {
+    set -l %n 0
+    set -l %i 0
+    while (%i < $len(%here)) {
+      set -l %t $quote_text($get(%here, %i))
+      if ($2- isin %t) {
+        echo -a $calc(%i + 1): %t
+        inc %n
+      }
+      inc %i
+    }
+    if (%n == 0) { echo -a No quote here has $2- in it. }
+    return
+  }
+  if ($1 == del) {
+    if ($re_match($2, ^[0-9]+$) == false || $2 < 1 || $2 > $len(%here)) {
+      echo -a There's no quote $2 here.
+      return
+    }
+    unsetat %quotes $get(%here, $calc($2 - 1))
+    set -p %quotes %quotes
+    echo -a Quote $2 is forgotten.
+    return
+  }
+  if ($len(%here) == 0) {
+    echo -a No quotes here yet: keep one with /quote add <text>
+    return
+  }
+  if ($len($1) > 0) {
+    if ($re_match($1, ^[0-9]+$) == false || $1 < 1 || $1 > $len(%here)) { echo -a There are $len(%here) quotes here: /quote 1 to /quote $len(%here) | return }
+    set -l %n $1
+  }
+  else { set -l %n $rand(1, $len(%here)) }
+  quote_say Quote %n of $len(%here): $quote_text($get(%here, $calc(%n - 1)))
+}

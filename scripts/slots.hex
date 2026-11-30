@@ -1,0 +1,59 @@
+; @name slots
+; @version 1.0.0
+; @summary A fruit machine with pretend coins
+; @description /slots pulls a fruit machine's lever: three reels of cherry, lemon, bell, star and seven, said as words. Three alike win big, two cherries win a little; you start with 100 pretend coins.
+; @category games
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands slots
+; @help slots Pull the lever for 5 coins; /slots coins says how many you have, /slots reset starts again with 100
+;
+; Slots for Heydrun
+;
+;   /slots         pull the lever, for 5 coins
+;   /slots coins   how many coins you have
+;   /slots reset   back to 100 coins
+;
+; Three alike pays: sevens 100, stars 50, bells 30, lemons 20, cherries 15. Two cherries
+; anywhere pay 5. The coins are pretend, and kept on your phone.
+
+on LOAD {
+  if ($len(%slots_coins) == 0) { set -p %slots_coins 100 }
+}
+
+alias slots_say {
+  if ($chan == *server*) { echo -a $1- }
+  else { msg $chan $1- }
+}
+
+alias slots {
+  if ($1 == coins) {
+    slots_say $me has $plural(%slots_coins, coin).
+    return
+  }
+  if ($1 == reset) {
+    set -p %slots_coins 100
+    echo -a Back to 100 coins.
+    return
+  }
+  if (%slots_coins < 5) {
+    echo -a You're out of coins: /slots reset starts again with 100.
+    return
+  }
+  set -l %reels $list(cherry, cherry, lemon, lemon, bell, bell, star, seven)
+  set -l %a $pick(%reels)
+  set -l %b $pick(%reels)
+  set -l %c $pick(%reels)
+  set -l %win 0
+  if (%a == %b && %b == %c) {
+    if (%a == seven) { set -l %win 100 }
+    elseif (%a == star) { set -l %win 50 }
+    elseif (%a == bell) { set -l %win 30 }
+    elseif (%a == lemon) { set -l %win 20 }
+    else { set -l %win 15 }
+  }
+  elseif ($count($list(%a, %b, %c), cherry) == 2) { set -l %win 5 }
+  set -p %slots_coins $calc(%slots_coins - 5 + %win)
+  set -l %end $iif(%win > 0, wins $plural(%win, coin), loses 5 coins)
+  slots_say %a, %b, %c: $me %end, and has %slots_coins.
+}

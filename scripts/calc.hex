@@ -1,0 +1,36 @@
+; @name calc
+; @version 1.0.0
+; @summary A calculator: /calc 2 + 3 * 4
+; @description Work out a sum with /calc, such as /calc (12 + 30) / 7: numbers with + - * / % and brackets. The answer is shown to you, or said in the channel with /calc -s.
+; @category tools
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands calc
+; @help calc Work out a sum, such as /calc 2 + 3 * 4, shown to you; /calc -s says it where you are
+;
+; Calc for Heydrun
+;
+;   /calc <sum>      the answer, shown to you
+;   /calc -s <sum>   the sum and its answer, said where you are
+;
+; Numbers, + - * / and % (the remainder), and brackets. / divides exactly: 7 / 2 is 3.5.
+
+alias calc {
+  set -l %say 0
+  set -l %sum $1-
+  if ($1 == -s) {
+    set -l %say 1
+    set -l %sum $2-
+  }
+  if ($len(%sum) == 0 || $re_match(%sum, "^[0-9+*/%().\s-]+$") == false) {
+    echo -a Usage: /calc 2 + 3 * 4, with numbers, + - * / % and brackets. /calc -s says it where you are
+    return
+  }
+  set -l %answer $calc(%sum)
+  if ($len(%answer) == 0) {
+    echo -a That sum couldn't be worked out: %sum
+    return
+  }
+  if (%say == 1 && $chan != *server*) { msg $chan %sum = %answer }
+  else { echo -a %sum = %answer }
+}

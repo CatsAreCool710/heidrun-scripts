@@ -1,0 +1,67 @@
+; @name greet
+; @version 1.0.0
+; @summary Welcome people who join your channel
+; @description /greet #channel Welcome, {nick}! sends that notice to each person who joins #channel, with their nick in place of {nick}. Off for every channel until you set one.
+; @category channel
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands greet
+; @minheydrun 1.8.3
+; @help greet Set a channel's welcome: /greet #channel <message>, with {nick} for theirs; /greet #channel off stops it; /greet lists them
+;
+; Greet for Heydrun
+;
+;   /greet #channel <message>   welcome each person joining #channel with this notice
+;   /greet #channel off         stop welcoming there
+;   /greet                      the welcomes set on this network
+;
+; {nick} in the message becomes the nick of whoever joined. Each person is welcomed at most
+; once in ten minutes, and one welcome goes at most every three seconds, so a netsplit's
+; rejoins don't flood the channel.
+
+on LOAD {
+  if ($len(%greet) == 0) { set -p %greet $map() }
+  set %greet_last $map()
+  set %greet_tick 0
+}
+
+alias greet {
+  if ($len($1) == 0) {
+    set -l %n 0
+    foreach %k %greet {
+      set -l %m $get(%greet, %k)
+      if (%k iswm $network/*) {
+        echo -a $substr(%k, $calc($len($network) + 1)): %m
+        inc %n
+      }
+    }
+    if (%n == 0) { echo -a No welcomes set on this network. Set one with /greet #channel <message>. }
+    return
+  }
+  if (!($1 iswm #*) || $len($2-) == 0) {
+    echo -a Usage: /greet #channel <message>, with {nick} for theirs. /greet #channel off stops it, and /greet lists them
+    return
+  }
+  set -l %k $network/$lower($1)
+  if ($lower($2-) == off) {
+    unsetat %greet %k
+    set -p %greet %greet
+    echo -a No more welcome in $1.
+    return
+  }
+  setat %greet %k $2-
+  set -p %greet %greet
+  echo -a Each person joining $1 gets this notice: $2-
+}
+
+on JOIN {
+  if ($isme == true) { return }
+  set -l %m $get(%greet, $network/$lower($chan))
+  if ($len(%m) == 0) { return }
+  set -l %who $network/$lower($chan)/$lower($nick)
+  if ($has(%greet_last, %who) == true && $calc($ctime - $get(%greet_last, %who)) < 600) { return }
+  if ($calc($ticks - %greet_tick) < 3000) { return }
+  setat %greet_last %who $ctime
+  set %greet_tick $ticks
+  notice $nick $replace(%m, "{nick}", $nick)
+}

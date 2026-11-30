@@ -1,0 +1,47 @@
+; @name define
+; @version 1.0.0
+; @summary What an English word means
+; @description /define serendipity gives the word's first meaning from the Free Dictionary at dictionaryapi.dev, with whether it's a noun, verb and so on. Shown to you, or said where you are with /define -s.
+; @category tools
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands define
+; @uses http
+; @help define What an English word means, shown to you; /define -s <word> says it where you are
+;
+; Define for Heydrun
+;
+;   /define <word>      its meaning, shown to you
+;   /define -s <word>   said where you are
+;
+; The word is sent to dictionaryapi.dev, which answers.
+
+alias define {
+  set -l %say 0
+  set -l %word $1
+  if ($1 == -s) {
+    set -l %say 1
+    set -l %word $2
+  }
+  if ($re_match(%word, "^[A-Za-z][A-Za-z' -]{0,40}$") == false) {
+    echo -a Usage: /define <word>, or /define -s <word> to say it where you are
+    return
+  }
+  http.get https://api.dictionaryapi.dev/api/v2/entries/en/$urlencode($lower(%word)) define_done $buffer %say %word
+}
+
+on SIGNAL:define_done {
+  if ($httpstatus == 404) {
+    echo $1 No meaning found for $3.
+    return
+  }
+  set -l %meaning $json($httpbody, 0.meanings.0.definitions.0.definition)
+  if ($httpok != true || $len(%meaning) == 0) {
+    echo $1 The meaning couldn't be fetched: $iif($len($httperror) > 0, $httperror, status $httpstatus)
+    return
+  }
+  set -l %kind $json($httpbody, 0.meanings.0.partOfSpeech)
+  set -l %line $3, $iif($len(%kind) > 0, %kind: , )%meaning
+  if ($2 == 1 && $1 != *server*) { msg $1 %line }
+  else { echo $1 %line }
+}

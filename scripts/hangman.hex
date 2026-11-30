@@ -1,0 +1,117 @@
+; @name hangman
+; @version 1.0.0
+; @summary Hangman for a whole channel to play
+; @description Start hangman in a channel with /hangman: everyone else there guesses by saying one letter, or the whole word, and Heydrun answers each guess. Six wrong guesses lose.
+; @category games
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands hangman
+; @minheydrun 1.8.3
+; @help hangman Start a game in this channel for everyone else to guess; /hangman stop ends it and says the word
+;
+; Hangman for Heydrun
+;
+;   /hangman        start a game in the channel you're in
+;   /hangman stop   end it, saying the word
+;
+; You pick nothing: the word comes from the script's own list, so you can't guess with them.
+; Others guess by saying a single letter, or the whole word, in the channel. Each channel
+; has its own game. Blanks are shown as underscores, a space between each letter.
+
+on LOAD {
+  set %hm_word $map()
+  set %hm_tried $map()
+  set %hm_miss $map()
+  set %hm_words $list()
+  foreach %w $split(keyboard network butterfly channel message bouncer rainbow penguin guitar volcano library pyramid whistle lantern octopus blanket compass dolphin giraffe harbour jasmine kettle lighthouse marble noodle orchard pancake quartz river saddle teapot umbrella violin walnut zebra biscuit cactus dragon feather meadow) {
+    push %hm_words %w
+  }
+}
+
+; 1 while [key] has a game on.
+alias hm_on {
+  if ($has(%hm_word, $1) == true) { return 1 }
+  return 0
+}
+
+alias hm_stop {
+  unsetat %hm_word $1
+  unsetat %hm_tried $1
+  unsetat %hm_miss $1
+}
+
+; The word for [key] as guessed so far: its letters tried, an underscore for each other.
+alias hm_show {
+  set -l %w $get(%hm_word, $1)
+  set -l %t $get(%hm_tried, $1)
+  set -l %out
+  set -l %i 0
+  while (%i < $len(%w)) {
+    set -l %c $substr(%w, %i, 1)
+    if (%c isin %t) { set -l %out %out %c }
+    else { set -l %out %out _ }
+    inc %i
+  }
+  return $trim(%out)
+}
+
+alias hangman {
+  if (!($chan iswm #*)) {
+    echo -a Start hangman in a channel: everyone there guesses.
+    return
+  }
+  set -l %k $network/$lower($chan)
+  if ($lower($1) == stop) {
+    if ($hm_on(%k) == 1) {
+      msg $chan Hangman stopped. The word was $get(%hm_word, %k).
+      hm_stop %k
+    }
+    return
+  }
+  if ($hm_on(%k) == 1) {
+    echo -a There's a game here already: /hangman stop ends it.
+    return
+  }
+  setat %hm_word %k $pick(%hm_words)
+  setat %hm_tried %k .
+  setat %hm_miss %k 0
+  msg $chan Hangman! Say one letter, or the whole word: $hm_show(%k), $len($get(%hm_word, %k)) letters, 6 wrong guesses allowed.
+}
+
+on TEXT {
+  if ($isprivate == true || $isme == true) { return }
+  set -l %k $network/$lower($chan)
+  if ($hm_on(%k) != 1) { return }
+  set -l %g $lower($trim($text))
+  set -l %w $get(%hm_word, %k)
+  if (%g == %w) {
+    msg $chan $nick guessed it: %w!
+    hm_stop %k
+    return
+  }
+  if ($re_match(%g, "^[a-z]$") == false) { return }
+  set -l %t $get(%hm_tried, %k)
+  if (%g isin %t) {
+    msg $chan %g was tried already: $hm_show(%k)
+    return
+  }
+  setat %hm_tried %k %t%g
+  if (%g isin %w) {
+    set -l %shown $hm_show(%k)
+    if (_ isin %shown) { msg $chan Yes, %g: %shown }
+    else {
+      msg $chan $nick finished it: %w!
+      hm_stop %k
+    }
+    return
+  }
+  set -l %m $calc($get(%hm_miss, %k) + 1)
+  setat %hm_miss %k %m
+  if (%m >= 6) {
+    msg $chan No %g, and that's six wrong. The word was %w.
+    hm_stop %k
+  }
+  else {
+    msg $chan No %g: $hm_show(%k), $calc(6 - %m) wrong guesses left.
+  }
+}

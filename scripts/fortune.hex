@@ -1,0 +1,45 @@
+; @name fortune
+; @version 1.0.0
+; @summary Open a fortune cookie
+; @description Open a fortune cookie with /fortune: one of its fortunes, written for IRC, in the channel.
+; @category fun
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands fortune
+; @help fortune Open a fortune cookie and say what it says
+;
+; Fortune for Heydrun
+;
+;   /fortune   what your fortune cookie says
+;
+; Sent to the channel or query you type it in; in the server buffer you see it yourself.
+
+on LOAD {
+  set %fortunes $list()
+  push %fortunes A message you've been waiting for is already in your scrollback.
+  push %fortunes Today is a good day to read the topic before asking.
+  push %fortunes Your patience will be rewarded, probably within the hour.
+  push %fortunes Someone in this channel is about to agree with you.
+  push %fortunes The bug you're looking for is in the line you're sure is fine.
+  push %fortunes A pleasant surprise awaits you after the next netsplit.
+  push %fortunes Good things come to those who idle.
+  push %fortunes You will soon learn something you'll explain to everyone.
+  push %fortunes An old friend will join a channel you're in.
+  push %fortunes Your next idea will be your best one this week.
+  push %fortunes Take a break: the conversation will still be here when you're back.
+  push %fortunes A kind word in a channel goes further than you think.
+  push %fortunes Luck favours those who keep their logs.
+  push %fortunes You will find what you lost in the last place you look.
+  push %fortunes Laughter is coming your way, possibly in capitals.
+  push %fortunes Someone is still grateful for something you said long ago.
+  push %fortunes Fortune favours the curious: ask the question.
+  push %fortunes You are about to make someone's day.
+  push %fortunes Tomorrow brings a fresh topic and new faces.
+  push %fortunes Your typing will be swift and your typos few.
+}
+
+alias fortune {
+  set -l %line $me's fortune cookie says: $pick(%fortunes)
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}

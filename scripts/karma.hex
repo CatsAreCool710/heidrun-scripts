@@ -1,0 +1,41 @@
+; @name karma
+; @version 1.0.0
+; @summary Count nick++ and nick--
+; @description Counts karma as people give it in your channels, nick++ for good and nick-- for not so good, and /karma alice says alice's. Nobody can give themselves karma.
+; @category fun
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands karma
+; @help karma Someone's karma, said where you are; with no nick, your own
+;
+; Karma for Heydrun
+;
+;   /karma [nick]   their karma, or yours, said where you are
+;
+; It counts what it sees while it's on: a line that is just nick++ or nick--, from anyone
+; but that nick, in a channel. Kept on your phone, for each network.
+
+on LOAD {
+  if ($len(%karma) == 0) { set -p %karma $map() }
+}
+
+on TEXT {
+  if ($isprivate == true) { return }
+  set -l %t $trim($text)
+  set -l %who $re_group(%t, "^([^\s+-]+)([-+])\2$", 1)
+  if ($len(%who) == 0 || %who == $nick) { return }
+  set -l %k $network/$lower(%who)
+  set -l %now $iif($has(%karma, %k) == true, $get(%karma, %k), 0)
+  if ($right(%t, 2) == ++) { setat %karma %k $calc(%now + 1) }
+  else { setat %karma %k $calc(%now - 1) }
+  set -p %karma %karma
+}
+
+alias karma {
+  set -l %who $iif($len($1) > 0, $1, $me)
+  set -l %k $network/$lower(%who)
+  set -l %n $iif($has(%karma, %k) == true, $get(%karma, %k), 0)
+  set -l %line %who has $plural(%n, point) of karma.
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}

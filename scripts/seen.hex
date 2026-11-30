@@ -1,0 +1,104 @@
+; @name seen
+; @version 1.0.0
+; @summary When someone was last seen, and doing what
+; @description /seen alice says when alice was last seen in a channel you're in, and what they were doing: talking, joining, leaving, changing nick or quitting.
+; @category tools
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands seen
+; @help seen When someone was last seen and doing what, shown to you; /seen -s nick says it where you are
+;
+; Seen for Heydrun
+;
+;   /seen <nick>      when they were last seen, shown to you
+;   /seen -s <nick>   said where you are
+;
+; It notes what it sees while it's on, on each network, and keeps it on your phone: the last
+; thing each person did, with up to 100 characters of what they said. It saves once a minute,
+; and past 3000 people forgets those not seen for 30 days.
+
+on LOAD {
+  if ($len(%seen) == 0) { set -p %seen $map() }
+  set %seen_dirty 0
+  timer -n seen_save -r 0 60000 seen_save
+}
+
+on UNLOAD {
+  if (%seen_dirty == 1) { set -p %seen %seen }
+}
+
+on SIGNAL:seen_save {
+  if (%seen_dirty != 1) { return }
+  if ($len(%seen) > 3000) {
+    set -l %keep $map()
+    foreach %k %seen {
+      set -l %v $get(%seen, %k)
+      if ($calc($ctime - $get($split(%v), 0)) < 2592000) { setat %keep %k %v }
+    }
+    set %seen %keep
+  }
+  set -p %seen %seen
+  set %seen_dirty 0
+}
+
+; Notes that nick $1 was last seen doing $2-, now.
+alias seen_note {
+  setat %seen $network/$lower($1) $ctime $2-
+  set %seen_dirty 1
+}
+
+; Where a line was: a channel, or a private message.
+alias seen_where {
+  if ($isprivate == true) { return in a private message }
+  return in $chan
+}
+
+on TEXT {
+  if ($isme == true) { return }
+  seen_note $nick saying $seen_where: $left($strip($text), 100)
+}
+
+on ACTION {
+  if ($isme == true) { return }
+  seen_note $nick acting $seen_where: $nick $left($strip($text), 100)
+}
+
+on JOIN { seen_note $nick joining $chan }
+on PART { seen_note $nick leaving $chan }
+on QUIT { seen_note $nick quitting the network }
+on KICK { seen_note $victim being kicked from $chan by $nick }
+
+on NICK {
+  seen_note $nick changing their nick to $newnick
+  seen_note $newnick changing their nick from $nick
+}
+
+alias seen {
+  set -l %say 0
+  set -l %who $1
+  if ($1 == -s) {
+    set -l %say 1
+    set -l %who $2
+  }
+  if ($len(%who) == 0) {
+    echo -a Usage: /seen <nick>, or /seen -s <nick> to say it where you are
+    return
+  }
+  if (%who == $me) {
+    echo -a That's you.
+    return
+  }
+  set -l %v $get(%seen, $network/$lower(%who))
+  if ($len(%v) == 0) {
+    set -l %line %who hasn't been seen here since seen was turned on.
+  }
+  else {
+    set -l %t $get($split(%v), 0)
+    set -l %what $substr(%v, $calc($len(%t) + 1))
+    set -l %secs $calc($ctime - %t)
+    set -l %ago $iif(%secs < 60, just now, $duration(%secs) ago)
+    set -l %line %who was last seen %ago, %what.
+  }
+  if (%say == 1 && $chan != *server*) { msg $chan %line }
+  else { echo -a %line }
+}

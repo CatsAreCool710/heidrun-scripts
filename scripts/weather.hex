@@ -1,0 +1,41 @@
+; @name weather
+; @version 1.0.0
+; @summary The weather somewhere, in one line
+; @description /weather Paris gives the weather there now in one line, from wttr.in: the sky and the temperature. It's shown to you, or said where you are with /weather -s.
+; @category tools
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands weather
+; @uses http
+; @help weather The weather in a place now, shown to you; /weather -s place says it where you are
+;
+; Weather for Heydrun
+;
+;   /weather <place>      the weather there now, shown to you
+;   /weather -s <place>   said where you are
+;
+; The place, a town or an airport code such as LHR, is sent to wttr.in, which answers.
+
+alias weather {
+  set -l %say 0
+  set -l %place $1-
+  if ($1 == -s) {
+    set -l %say 1
+    set -l %place $2-
+  }
+  if ($len(%place) == 0) {
+    echo -a Usage: /weather <place>, or /weather -s <place> to say it where you are
+    return
+  }
+  http.get https://wttr.in/$urlencode(%place)?format=3 weather_done $buffer %say
+}
+
+on SIGNAL:weather_done {
+  set -l %line $trim($strip($httpbody))
+  if ($httpok != true || $len(%line) == 0 || $len(%line) > 200) {
+    echo $1 The weather couldn't be fetched: $iif($len($httperror) > 0, $httperror, status $httpstatus)
+    return
+  }
+  if ($2 == 1 && $1 != *server*) { msg $1 %line }
+  else { echo $1 %line }
+}

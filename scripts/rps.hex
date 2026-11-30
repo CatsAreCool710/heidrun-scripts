@@ -1,0 +1,64 @@
+; @name rps
+; @version 1.0.0
+; @summary Rock, paper, scissors against Heydrun
+; @description Play rock, paper, scissors against Heydrun with /rps rock, paper or scissors; it says who won where you typed it, and keeps your score.
+; @category games
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands rps
+; @help rps Play a round: /rps rock, /rps paper or /rps scissors (or r, p, s); /rps score says your score, /rps reset starts it again
+;
+; Rock, paper, scissors for Heydrun
+;
+;   /rps rock|paper|scissors   play a round; r, p and s work too
+;   /rps score                 your wins, losses and draws so far
+;   /rps reset                 start the score again
+;
+; Sent to the channel or query you type it in; in the server buffer you see it yourself.
+
+on LOAD {
+  if ($len(%rps_won) == 0) { set -p %rps_won 0 }
+  if ($len(%rps_lost) == 0) { set -p %rps_lost 0 }
+  if ($len(%rps_drawn) == 0) { set -p %rps_drawn 0 }
+}
+
+alias rps_say {
+  if ($chan == *server*) { echo -a $1- }
+  else { msg $chan $1- }
+}
+
+alias rps {
+  set -l %you $lower($1)
+  if (%you == score) {
+    rps_say Rock, paper, scissors: %rps_won won, %rps_lost lost, %rps_drawn drawn.
+    return
+  }
+  if (%you == reset) {
+    set -p %rps_won 0
+    set -p %rps_lost 0
+    set -p %rps_drawn 0
+    echo -a Your rock, paper, scissors score starts again.
+    return
+  }
+  if (%you == r) { set -l %you rock }
+  if (%you == p) { set -l %you paper }
+  if (%you == s) { set -l %you scissors }
+  if (%you != rock && %you != paper && %you != scissors) {
+    echo -a Usage: /rps rock, /rps paper or /rps scissors, /rps score, or /rps reset
+    return
+  }
+  set -l %them $pick($list(rock, paper, scissors))
+  if (%you == %them) {
+    set -p %rps_drawn $calc(%rps_drawn + 1)
+    set -l %end it's a draw
+  }
+  elseif ((%you == rock && %them == scissors) || (%you == paper && %them == rock) || (%you == scissors && %them == paper)) {
+    set -p %rps_won $calc(%rps_won + 1)
+    set -l %end $me wins
+  }
+  else {
+    set -p %rps_lost $calc(%rps_lost + 1)
+    set -l %end Heydrun wins
+  }
+  rps_say $me plays %you, Heydrun plays %them: %end.
+}

@@ -1,0 +1,50 @@
+; @name roulette
+; @version 1.0.0
+; @summary Six chambers, one bullet: pull the trigger
+; @description The old IRC game: /roulette pulls the trigger of a six-chamber revolver with one bullet, click after click until the bang. Nobody is hurt or kicked.
+; @category games
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands roulette
+; @help roulette Pull the trigger; /roulette spin starts again with a fresh cylinder
+;
+; Roulette for Heydrun
+;
+;   /roulette        pull the trigger
+;   /roulette spin   spin the cylinder, for a fresh start
+;
+; Each channel has its own cylinder, so everyone there takes turns with the same one.
+
+on LOAD {
+  set %rr_bullet $map()
+  set %rr_pulled $map()
+}
+
+alias rr_say {
+  if ($chan == *server*) { echo -a $1- }
+  else { msg $chan $1- }
+}
+
+alias rr_spin {
+  setat %rr_bullet $1 $rand(1, 6)
+  setat %rr_pulled $1 0
+}
+
+alias roulette {
+  set -l %k $network/$lower($chan)
+  if ($lower($1) == spin) {
+    rr_spin %k
+    rr_say $me spins the cylinder: one bullet, six chambers.
+    return
+  }
+  if ($has(%rr_bullet, %k) == false) { rr_spin %k }
+  set -l %n $calc($get(%rr_pulled, %k) + 1)
+  setat %rr_pulled %k %n
+  if (%n == $get(%rr_bullet, %k)) {
+    rr_say BANG! $me is out. The cylinder is spun for the next player.
+    rr_spin %k
+  }
+  else {
+    rr_say Click. $me lives, chamber %n of 6.
+  }
+}

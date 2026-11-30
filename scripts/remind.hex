@@ -1,0 +1,31 @@
+; @name remind
+; @version 1.0.0
+; @summary A reminder in some minutes
+; @description /remind 20 take the pizza out reminds you in 20 minutes, with a notification and a line where you set it, even with Heydrun in the background.
+; @category tools
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands remind
+; @uses notify
+; @help remind Remind you in that many minutes: /remind 20 take the pizza out
+;
+; Remind for Heydrun
+;
+;   /remind <minutes> <what>   a reminder in 1 to 1440 minutes
+;
+; Shown only to you. A reminder is lost if Heydrun is closed or its scripts are reloaded
+; before it's due.
+
+alias remind {
+  if ($re_match($1, ^[0-9]+$) == false || $1 < 1 || $1 > 1440 || $len($2-) == 0) {
+    echo -a Usage: /remind <minutes> <what>, such as /remind 20 take the pizza out
+    return
+  }
+  timer $calc($1 * 60000) remind_due $buffer $2-
+  echo -a In $plural($1, minute) you'll be reminded: $2-
+}
+
+on SIGNAL:remind_due {
+  echo $1 Reminder: $2-
+  notify Reminder: $2-
+}

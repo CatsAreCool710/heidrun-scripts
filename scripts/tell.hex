@@ -1,0 +1,80 @@
+; @name tell
+; @version 1.0.0
+; @summary Leave someone a message for when they're back
+; @description /tell alice the build is fixed leaves alice a message: the next time she speaks or joins in a channel you're both in, she gets it as a notice from you, with how long ago you left it.
+; @category tools
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands tell
+; @minheydrun 1.8.3
+; @help tell Leave someone a message for when they're next around: /tell <nick> <message>; /tell lists those waiting
+;
+; Tell for Heydrun
+;
+;   /tell <nick> <message>   leave it for them
+;   /tell                    the messages still waiting, on this network
+;
+; Kept on your phone until delivered: up to 10 waiting for each person.
+
+on LOAD {
+  if ($len(%tells) == 0) { set -p %tells $list() }
+}
+
+alias tell {
+  if ($len($1) == 0) {
+    set -l %n 0
+    foreach %t %tells {
+      set -l %parts $split(%t, $chr(9))
+      if ($get(%parts, 0) == $network) {
+        echo -a For $get(%parts, 1): $substr(%t, $calc($len($get(%parts, 0)) + $len($get(%parts, 1)) + $len($get(%parts, 2)) + 3))
+        inc %n
+      }
+    }
+    if (%n == 0) { echo -a No messages are waiting. }
+    return
+  }
+  if ($len($2-) == 0) {
+    echo -a Usage: /tell <nick> <message>
+    return
+  }
+  set -l %waiting 0
+  foreach %t %tells {
+    if ($left(%t, $calc($len($network) + $len($1) + 2)) == $network$chr(9)$lower($1)$chr(9)) { inc %waiting }
+  }
+  if (%waiting >= 10) {
+    echo -a $1 has 10 messages waiting already.
+    return
+  }
+  push %tells $network$chr(9)$lower($1)$chr(9)$ctime$chr(9)$2-
+  set -p %tells %tells
+  echo -a $1 will get it next time they speak or join where you are.
+}
+
+; Gives [nick] in [channel] the messages waiting for them, and forgets them.
+alias tell_deliver {
+  set -l %i 0
+  set -l %sent 0
+  while (%i < $len(%tells)) {
+    set -l %t $get(%tells, %i)
+    set -l %parts $split(%t, $chr(9))
+    if ($get(%parts, 0) == $network && $get(%parts, 1) == $lower($1)) {
+      set -l %msg $substr(%t, $calc($len($get(%parts, 0)) + $len($get(%parts, 1)) + $len($get(%parts, 2)) + 3))
+      set -l %secs $calc($ctime - $get(%parts, 2))
+      notice $1 $me asked me to tell you, $iif(%secs < 60, just now, $duration(%secs) ago): %msg
+      unsetat %tells %i
+      inc %sent
+    }
+    else { inc %i }
+  }
+  if (%sent > 0) { set -p %tells %tells }
+}
+
+on TEXT {
+  if ($isme == true || $isprivate == true) { return }
+  tell_deliver $nick
+}
+
+on JOIN {
+  if ($isme == true) { return }
+  tell_deliver $nick
+}

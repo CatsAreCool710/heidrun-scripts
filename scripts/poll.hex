@@ -1,0 +1,104 @@
+; @name poll
+; @version 1.0.0
+; @summary Run a poll that people vote in with !vote
+; @description /poll Pizza or curry? | pizza | curry starts a poll in the channel: people vote by saying !vote 1 or !vote 2, once each, and /poll end says the result.
+; @category channel
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands poll
+; @minheydrun 1.8.3
+; @help poll Start a poll: /poll question | choice | choice; /poll results so far; /poll end with the result
+;
+; Poll for Heydrun
+;
+;   /poll <question> | <choice> | <choice>...   start one here, with 2 to 9 choices
+;   /poll results                              the votes so far, shown to you
+;   /poll end                                  close it and say the result
+;
+; People vote by saying !vote and the choice's number in the channel; a second vote from
+; the same nick changes theirs. One poll at a time in each channel.
+
+on LOAD {
+  set %poll_q $map()
+  set %poll_choices $map()
+  set %poll_votes $map()
+}
+
+; The counts for [key], as "choice: n votes" each, joined.
+alias poll_count {
+  set -l %choices $get(%poll_choices, $1)
+  set -l %counts $list()
+  foreach %c %choices { push %counts 0 }
+  foreach %v %poll_votes {
+    if ($left(%v, $calc($len($1) + 1)) === $1/) {
+      set -l %n $calc($get(%poll_votes, %v) - 1)
+      setat %counts %n $calc($get(%counts, %n) + 1)
+    }
+  }
+  set -l %out $list()
+  set -l %i 0
+  while (%i < $len(%choices)) {
+    push %out $get(%choices, %i): $plural($get(%counts, %i), vote)
+    inc %i
+  }
+  return $join(%out, ", ")
+}
+
+alias poll {
+  if (!($chan iswm #*)) {
+    echo -a Start a poll in a channel.
+    return
+  }
+  set -l %k $network/$lower($chan)
+  if ($1 == results || $1 == end) {
+    if ($has(%poll_q, %k) == false) {
+      echo -a There's no poll here.
+      return
+    }
+    set -l %line $get(%poll_q, %k) $poll_count(%k)
+    if ($1 == results) {
+      echo -a %line
+      return
+    }
+    msg $chan Poll closed. %line
+    foreach %v $keys(%poll_votes) {
+      if ($left(%v, $calc($len(%k) + 1)) === %k/) { unsetat %poll_votes %v }
+    }
+    unsetat %poll_q %k
+    unsetat %poll_choices %k
+    return
+  }
+  set -l %parts $split($1-, $chr(124))
+  set -l %choices $list()
+  set -l %i 1
+  while (%i < $len(%parts)) {
+    if ($len($trim($get(%parts, %i))) > 0) { push %choices $trim($get(%parts, %i)) }
+    inc %i
+  }
+  if ($len(%choices) < 2 || $len(%choices) > 9 || $len($trim($get(%parts, 0))) == 0) {
+    echo -a Usage: /poll question $chr(124) choice $chr(124) choice, with 2 to 9 choices
+    return
+  }
+  if ($has(%poll_q, %k) == true) {
+    echo -a There's a poll here already: /poll end closes it.
+    return
+  }
+  setat %poll_q %k $trim($get(%parts, 0))
+  setat %poll_choices %k %choices
+  set -l %list $list()
+  set -l %i 0
+  while (%i < $len(%choices)) {
+    push %list $calc(%i + 1) $get(%choices, %i)
+    inc %i
+  }
+  msg $chan Poll: $get(%poll_q, %k) Say !vote and a number: $join(%list, ", ").
+}
+
+on TEXT:!vote* {
+  if ($isprivate == true) { return }
+  set -l %k $network/$lower($chan)
+  if ($has(%poll_q, %k) == false) { return }
+  set -l %n $re_group($trim($text), "^!vote\s+([1-9])$", 1)
+  if ($len(%n) == 0 || %n > $len($get(%poll_choices, %k))) { return }
+  setat %poll_votes %k/$lower($nick) %n
+}

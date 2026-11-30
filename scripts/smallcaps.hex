@@ -1,0 +1,41 @@
+; @name smallcaps
+; @version 1.0.0
+; @summary ꜱᴍᴀʟʟ ᴄᴀᴘɪᴛᴀʟ text
+; @description Send text in ꜱᴍᴀʟʟ ᴄᴀᴘɪᴛᴀʟꜱ with /smallcaps; $smallcaps_text(text) for other scripts. Screen readers may read the letters one at a time.
+; @category text
+; @author Heydrun contributors
+; @license GPL-3.0-or-later
+; @commands smallcaps
+; @help smallcaps Send your text in small capitals
+;
+; Small caps for Heydrun
+;
+;   /smallcaps <text>   send it in small capitals
+;
+; Sent to the channel or query you type it in; in the server buffer you see it yourself.
+
+alias smallcaps {
+  if ($len($1-) == 0) {
+    echo -a Usage: /smallcaps <text>
+    return
+  }
+  set -l %line $smallcaps_text($1-)
+  if ($chan == *server*) { echo -a %line }
+  else { msg $chan %line }
+}
+
+alias smallcaps_text {
+  set -l %from abcdefghijklmnopqrstuvwxyz
+  set -l %to ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ
+  set -l %s $lower($1-)
+  set -l %out
+  set -l %i 0
+  while (%i < $len(%s)) {
+    set -l %c $substr(%s, %i, 1)
+    set -l %at $indexof(%from, %c)
+    if (%c != $chr(32) && %at >= 0) { set -l %c $substr(%to, %at, 1) }
+    set -l %out %out%c
+    inc %i
+  }
+  return %out
+}
