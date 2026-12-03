@@ -3,11 +3,11 @@
 ; @summary Let it pick one of your options
 ; @description Let /choose pick one of your options, separated by commas or the word or: /choose pizza, curry or noodles.
 ; @category fun
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands choose
 ;
-; Choose for Heydrun
+; Choose for Heidrun
 ;
 ;   /choose a, b or c   picks one of them
 ;

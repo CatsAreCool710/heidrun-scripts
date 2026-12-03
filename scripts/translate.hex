@@ -4,12 +4,12 @@
 ; @description Translates lines in a language you don't read as they arrive, through a LibreTranslate server you choose; /tr translates any line.
 ; @category tools
 ; @author J Samuel (HexDroid)
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands tr tr_diag
 ; @uses http
 ;
-; Auto translations for Heydrun
+; Auto translations for Heidrun
 ;
 ; auto-translate incoming foreign-language lines.
 ; A foreign line gets its translation echoed beneath it as a "↳ nick (src→dst): ..." line,

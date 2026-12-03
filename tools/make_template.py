@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Heydrun scripts: writes heydrun-scripts-template, an empty script repository to start your own.
-# Copyright (C) 2026 Heydrun contributors
+# Heidrun scripts: writes heidrun-scripts-template, an empty script repository to start your own.
+# Copyright (C) 2026 Heidrun contributors
 #
 # This program is free software: you can redistribute it and/or modify it under the terms of the
 # GNU General Public License as published by the Free Software Foundation, either version 3 of the
@@ -30,8 +30,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 # Copied as they are.
 COPIED = [
-    "tools/heydrun_scripts.py",
-    "tools/test_heydrun_scripts.py",
+    "tools/heidrun_scripts.py",
+    "tools/test_heidrun_scripts.py",
     "tools/make_template.py",
     "templates/script.hex",
     "docs/catalogue-format.md",
@@ -41,11 +41,11 @@ COPIED = [
     ".github/workflows/check.yml",
 ]
 
-README = """# Your Heydrun scripts
+README = """# Your Heidrun scripts
 
-A repository of scripts for [Heydrun](https://dev.terrible.fail/heydrun), an accessible IRC client
-for Android: for yourself, your channel or your network. Anyone can add it in Heydrun beside the
-main one, [heydrun-scripts](https://github.com/CatsAreCool710/heydrun-scripts).
+A repository of scripts for [Heidrun](https://dev.terrible.fail/heidrun), an accessible IRC client
+for Android: for yourself, your channel or your network. Anyone can add it in Heidrun beside the
+main one, [heidrun-scripts](https://github.com/CatsAreCool710/heidrun-scripts).
 
 ## Starting
 
@@ -57,16 +57,16 @@ main one, [heydrun-scripts](https://github.com/CatsAreCool710/heydrun-scripts).
 ## Adding a script
 
 ```
-python tools/heydrun_scripts.py new myscript     # start scripts/myscript.hex
-python tools/heydrun_scripts.py lint             # check it
+python tools/heidrun_scripts.py new myscript     # start scripts/myscript.hex
+python tools/heidrun_scripts.py lint             # check it
 ```
 
 Each script's header says what it does, who wrote it, its licence and version, and anything it
-reaches beyond Heydrun, such as the internet; `lint` fails a script that leaves something out.
-[Heydrun's scripting guide](https://dev.terrible.fail/heydrun/docs/scripting/) has the language.
-Raise a script's version each time you change it, so Heydrun offers the update.
+reaches beyond Heidrun, such as the internet; `lint` fails a script that leaves something out.
+[Heidrun's scripting guide](https://dev.terrible.fail/heidrun/docs/scripting/) has the language.
+Raise a script's version each time you change it, so Heidrun offers the update.
 
-## Using it in Heydrun
+## Using it in Heidrun
 
 Open **Settings**, **Scripts**, **Browse scripts**, then **Repositories**, choose **Add**, and give
 the address of your `index.json`. Its scripts are listed beside the main repository's.
@@ -76,7 +76,7 @@ the address of your `index.json`. Its scripts are listed beside the main reposit
 - Keep the checks: `.github/workflows/check.yml` checks every pull request, read-only.
 - Protect main: require a pull request and a review, and add a CODEOWNERS file naming who reviews.
 - Read every change in full before merging. A script runs on the phone of everyone who installs it.
-- To take a script out, delete it and list it in `removed.json` with the reason, so Heydrun tells
+- To take a script out, delete it and list it in `removed.json` with the reason, so Heidrun tells
   anyone who has it:
 
   ```json

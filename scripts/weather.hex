@@ -3,13 +3,13 @@
 ; @summary The weather somewhere, in one line
 ; @description /weather Paris gives the weather there now in one line, from wttr.in: the sky and the temperature. It's shown to you, or said where you are with /weather -s.
 ; @category tools
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands weather
 ; @uses http
 ; @help weather The weather in a place now, shown to you; /weather -s place says it where you are
 ;
-; Weather for Heydrun
+; Weather for Heidrun
 ;
 ;   /weather <place>      the weather there now, shown to you
 ;   /weather -s <place>   said where you are

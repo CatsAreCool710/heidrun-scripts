@@ -3,11 +3,11 @@
 ; @summary Shrug, table flip and other emotes
 ; @description The emotes everyone knows: /shrug, /tableflip, /unflip, /lenny and /disapprove, with any text you add before them.
 ; @category text
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands shrug tableflip unflip lenny disapprove
 ;
-; Emotes for Heydrun
+; Emotes for Heidrun
 ;
 ;   /shrug [text]       ¯\_(ツ)_/¯
 ;   /tableflip [text]   (╯°□°)╯︵ ┻━┻
@@ -16,7 +16,7 @@
 ;   /disapprove [text]  ಠ_ಠ
 ;
 ; Any text you add goes before the emote. Sent to the channel or query you type it in;
-; in the server buffer you see it yourself. Heydrun's own /flip still flips a table slowly.
+; in the server buffer you see it yourself. Heidrun's own /flip still flips a table slowly.
 
 alias shrug {
   set -l %line $trim($1- ¯\_(ツ)_/¯)

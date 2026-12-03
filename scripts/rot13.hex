@@ -3,11 +3,11 @@
 ; @summary Hide a spoiler with rot13
 ; @description Send text in rot13 with /rot13, letters turned 13 places so a spoiler isn't read by accident; $rot13_text(text) for other scripts.
 ; @category text
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands rot13
 ;
-; ROT13 for Heydrun
+; ROT13 for Heidrun
 ;
 ;   /rot13 <text>   letters turned 13 places, as on Usenet; /rot13 again turns them back
 

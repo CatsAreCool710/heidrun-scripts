@@ -3,11 +3,11 @@
 ; @summary Ask the magic 8-ball a question
 ; @description Ask the magic 8-ball a question, and it answers in the channel with one of its twenty classic replies.
 ; @category fun
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands 8ball
 ;
-; Magic 8-ball for Heydrun
+; Magic 8-ball for Heidrun
 ;
 ;   /8ball <question>   the question, then what the 8-ball says
 ;

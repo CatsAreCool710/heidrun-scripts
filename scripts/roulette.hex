@@ -3,12 +3,12 @@
 ; @summary Six chambers, one bullet: pull the trigger
 ; @description The old IRC game: /roulette pulls the trigger of a six-chamber revolver with one bullet, click after click until the bang. Nobody is hurt or kicked.
 ; @category games
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands roulette
 ; @help roulette Pull the trigger; /roulette spin starts again with a fresh cylinder
 ;
-; Roulette for Heydrun
+; Roulette for Heidrun
 ;
 ;   /roulette        pull the trigger
 ;   /roulette spin   spin the cylinder, for a fresh start

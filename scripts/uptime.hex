@@ -3,11 +3,11 @@
 ; @summary Say how long your phone has been on
 ; @description Say how long your phone has been on, with /uptime.
 ; @category tools
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands uptime
 ;
-; Uptime for Heydrun
+; Uptime for Heidrun
 ;
 ;   /uptime   how long the phone has been on, as /sysinfo uptime says it
 

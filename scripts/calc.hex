@@ -3,12 +3,12 @@
 ; @summary A calculator: /calc 2 + 3 * 4
 ; @description Work out a sum with /calc, such as /calc (12 + 30) / 7: numbers with + - * / % and brackets. The answer is shown to you, or said in the channel with /calc -s.
 ; @category tools
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands calc
 ; @help calc Work out a sum, such as /calc 2 + 3 * 4, shown to you; /calc -s says it where you are
 ;
-; Calc for Heydrun
+; Calc for Heidrun
 ;
 ;   /calc <sum>      the answer, shown to you
 ;   /calc -s <sum>   the sum and its answer, said where you are

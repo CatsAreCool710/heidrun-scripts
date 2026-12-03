@@ -3,11 +3,11 @@
 ; @summary Flip a coin: heads or tails
 ; @description Flip a coin with /coin: heads or tails, as an action in the channel.
 ; @category fun
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands coin
 ;
-; Coin flip for Heydrun
+; Coin flip for Heidrun
 ;
 ;   /coin   flips a coin: heads or tails
 ;

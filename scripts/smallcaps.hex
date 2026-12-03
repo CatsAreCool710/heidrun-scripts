@@ -3,12 +3,12 @@
 ; @summary ꜱᴍᴀʟʟ ᴄᴀᴘɪᴛᴀʟ text
 ; @description Send text in ꜱᴍᴀʟʟ ᴄᴀᴘɪᴛᴀʟꜱ with /smallcaps; $smallcaps_text(text) for other scripts. Screen readers may read the letters one at a time.
 ; @category text
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands smallcaps
 ; @help smallcaps Send your text in small capitals
 ;
-; Small caps for Heydrun
+; Small caps for Heidrun
 ;
 ;   /smallcaps <text>   send it in small capitals
 ;

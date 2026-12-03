@@ -3,12 +3,12 @@
 ; @summary When someone was last seen, and doing what
 ; @description /seen alice says when alice was last seen in a channel you're in, and what they were doing: talking, joining, leaving, changing nick or quitting.
 ; @category tools
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands seen
 ; @help seen When someone was last seen and doing what, shown to you; /seen -s nick says it where you are
 ;
-; Seen for Heydrun
+; Seen for Heidrun
 ;
 ;   /seen <nick>      when they were last seen, shown to you
 ;   /seen -s <nick>   said where you are

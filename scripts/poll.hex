@@ -3,13 +3,13 @@
 ; @summary Run a poll that people vote in with !vote
 ; @description /poll Pizza or curry? | pizza | curry starts a poll in the channel: people vote by saying !vote 1 or !vote 2, once each, and /poll end says the result.
 ; @category channel
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands poll
-; @minheydrun 1.8.3
+; @minheidrun 1.8.3
 ; @help poll Start a poll: /poll question | choice | choice; /poll results so far; /poll end with the result
 ;
-; Poll for Heydrun
+; Poll for Heidrun
 ;
 ;   /poll <question> | <choice> | <choice>...   start one here, with 2 to 9 choices
 ;   /poll results                              the votes so far, shown to you

@@ -3,11 +3,11 @@
 ; @summary Text turned upside down
 ; @description Send text upside down with /upsidedown, read from the other end; $upsidedown_text(text) for other scripts.
 ; @category text
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands upsidedown
 ;
-; Upside-down text for Heydrun
+; Upside-down text for Heidrun
 ;
 ;   /upsidedown <text>   upside down: reversed, each letter turned over
 

@@ -1,4 +1,4 @@
-"""Tests for heydrun_scripts.py: what lint accepts and refuses, and what build writes.
+"""Tests for heidrun_scripts.py: what lint accepts and refuses, and what build writes.
 
     python -m unittest discover -s tools -p "test_*.py"
 """
@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import heydrun_scripts as hs  # noqa: E402
+import heidrun_scripts as hs  # noqa: E402
 
 GOOD = """; @name hello
 ; @version 1.0.0

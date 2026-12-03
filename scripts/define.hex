@@ -3,13 +3,13 @@
 ; @summary What an English word means
 ; @description /define serendipity gives the word's first meaning from the Free Dictionary at dictionaryapi.dev, with whether it's a noun, verb and so on. Shown to you, or said where you are with /define -s.
 ; @category tools
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands define
 ; @uses http
 ; @help define What an English word means, shown to you; /define -s <word> says it where you are
 ;
-; Define for Heydrun
+; Define for Heidrun
 ;
 ;   /define <word>      its meaning, shown to you
 ;   /define -s <word>   said where you are

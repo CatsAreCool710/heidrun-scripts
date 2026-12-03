@@ -3,11 +3,11 @@
 ; @summary Text written backwards
 ; @description Send text backwards with /reverse; $reverse_text(text) for other scripts.
 ; @category text
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands reverse
 ;
-; Reverse for Heydrun
+; Reverse for Heidrun
 ;
 ;   /reverse <text>   sends it backwards
 

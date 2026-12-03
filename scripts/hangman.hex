@@ -1,15 +1,15 @@
 ; @name hangman
 ; @version 1.0.0
 ; @summary Hangman for a whole channel to play
-; @description Start hangman in a channel with /hangman: everyone else there guesses by saying one letter, or the whole word, and Heydrun answers each guess. Six wrong guesses lose.
+; @description Start hangman in a channel with /hangman: everyone else there guesses by saying one letter, or the whole word, and Heidrun answers each guess. Six wrong guesses lose.
 ; @category games
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands hangman
-; @minheydrun 1.8.3
+; @minheidrun 1.8.3
 ; @help hangman Start a game in this channel for everyone else to guess; /hangman stop ends it and says the word
 ;
-; Hangman for Heydrun
+; Hangman for Heidrun
 ;
 ;   /hangman        start a game in the channel you're in
 ;   /hangman stop   end it, saying the word

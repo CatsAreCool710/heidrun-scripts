@@ -3,13 +3,13 @@
 ; @summary Keep a channel's best lines and bring them back
 ; @description Keep the lines worth remembering with /quote add, then /quote brings one back at random, /quote 3 the third, and /quote find a word searches them. Each channel has its own.
 ; @category fun
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands quote
-; @minheydrun 1.8.3
+; @minheidrun 1.8.3
 ; @help quote A quote at random; /quote <n> that one; /quote add <text>; /quote find <word>; /quote del <n>
 ;
-; Quote for Heydrun
+; Quote for Heidrun
 ;
 ;   /quote              one of this channel's quotes, at random
 ;   /quote <n>          quote number n

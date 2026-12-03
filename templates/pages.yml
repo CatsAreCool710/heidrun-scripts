@@ -28,8 +28,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python tools/heydrun_scripts.py lint
-      - run: python tools/heydrun_scripts.py build _site
+      - run: python tools/heidrun_scripts.py lint
+      - run: python tools/heidrun_scripts.py build _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

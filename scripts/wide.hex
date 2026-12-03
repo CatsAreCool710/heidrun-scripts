@@ -3,11 +3,11 @@
 ; @summary ｆｕｌｌｗｉｄｔｈ text
 ; @description Send ｆｕｌｌｗｉｄｔｈ text with /wide; $wide_text(text) for other scripts.
 ; @category text
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands wide
 ;
-; Fullwidth text for Heydrun
+; Fullwidth text for Heidrun
 ;
 ;   /wide <text>   ｆｕｌｌｗｉｄｔｈ
 

@@ -3,11 +3,11 @@
 ; @summary Roll dice, such as 2d6
 ; @description Roll dice with /roll: 1d6 to start with, or as many as 20 dice of up to 1000 sides, such as /roll 2d6, with the total.
 ; @category fun
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands roll
 ;
-; Dice for Heydrun
+; Dice for Heidrun
 ;
 ;   /roll [NdM]   N dice of M sides, 1d6 when you give none: /roll 2d6 rolls two six-sided dice
 ;

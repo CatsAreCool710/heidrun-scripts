@@ -3,11 +3,11 @@
 ; @summary aLtErNaTiNg CaSe text
 ; @description Send aLtErNaTiNg CaSe text with /mock; $mock_text(text) for other scripts.
 ; @category text
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands mock
 ;
-; Mocking text for Heydrun
+; Mocking text for Heidrun
 ;
 ;   /mock <text>   aLtErNaTiNg CaSe
 

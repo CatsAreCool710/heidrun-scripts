@@ -3,13 +3,13 @@
 ; @summary Welcome people who join your channel
 ; @description /greet #channel Welcome, {nick}! sends that notice to each person who joins #channel, with their nick in place of {nick}. Off for every channel until you set one.
 ; @category channel
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands greet
-; @minheydrun 1.8.3
+; @minheidrun 1.8.3
 ; @help greet Set a channel's welcome: /greet #channel <message>, with {nick} for theirs; /greet #channel off stops it; /greet lists them
 ;
-; Greet for Heydrun
+; Greet for Heidrun
 ;
 ;   /greet #channel <message>   welcome each person joining #channel with this notice
 ;   /greet #channel off         stop welcoming there

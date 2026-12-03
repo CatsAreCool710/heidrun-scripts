@@ -1,14 +1,14 @@
 ; @name rps
 ; @version 1.0.0
-; @summary Rock, paper, scissors against Heydrun
-; @description Play rock, paper, scissors against Heydrun with /rps rock, paper or scissors; it says who won where you typed it, and keeps your score.
+; @summary Rock, paper, scissors against Heidrun
+; @description Play rock, paper, scissors against Heidrun with /rps rock, paper or scissors; it says who won where you typed it, and keeps your score.
 ; @category games
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands rps
 ; @help rps Play a round: /rps rock, /rps paper or /rps scissors (or r, p, s); /rps score says your score, /rps reset starts it again
 ;
-; Rock, paper, scissors for Heydrun
+; Rock, paper, scissors for Heidrun
 ;
 ;   /rps rock|paper|scissors   play a round; r, p and s work too
 ;   /rps score                 your wins, losses and draws so far
@@ -58,7 +58,7 @@ alias rps {
   }
   else {
     set -p %rps_lost $calc(%rps_lost + 1)
-    set -l %end Heydrun wins
+    set -l %end Heidrun wins
   }
-  rps_say $me plays %you, Heydrun plays %them: %end.
+  rps_say $me plays %you, Heidrun plays %them: %end.
 }

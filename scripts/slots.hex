@@ -3,12 +3,12 @@
 ; @summary A fruit machine with pretend coins
 ; @description /slots pulls a fruit machine's lever: three reels of cherry, lemon, bell, star and seven, said as words. Three alike win big, two cherries win a little; you start with 100 pretend coins.
 ; @category games
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands slots
 ; @help slots Pull the lever for 5 coins; /slots coins says how many you have, /slots reset starts again with 100
 ;
-; Slots for Heydrun
+; Slots for Heidrun
 ;
 ;   /slots         pull the lever, for 5 coins
 ;   /slots coins   how many coins you have

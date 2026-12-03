@@ -3,11 +3,11 @@
 ; @summary Give someone a gentle comic rebuke
 ; @description The luser attitude readjustment tool: /lart gives someone one of several gentle comic rebukes.
 ; @category fun
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands lart
 ;
-; LART for Heydrun
+; LART for Heidrun
 ;
 ;   /lart <nick>   an attitude readjustment, one of several, as IRC bots have long done
 ;

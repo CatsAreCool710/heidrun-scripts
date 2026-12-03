@@ -3,11 +3,11 @@
 ; @summary Text in every colour of the rainbow
 ; @description Send text with each letter in the next colour with /rainbow; $rainbow_text(text) for other scripts.
 ; @category text
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands rainbow
 ;
-; Rainbow text for Heydrun
+; Rainbow text for Heidrun
 ;
 ;   /rainbow <text>   each letter in the next colour; a screen reader reads the text as usual
 

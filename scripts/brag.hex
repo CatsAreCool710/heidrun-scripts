@@ -3,11 +3,11 @@
 ; @summary Brag about your channels and power
 ; @description Brag about how many channels and networks you're on, and how many people you have power over as op, halfop or voice.
 ; @category fun
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands brag
 ;
-; Brag for Heydrun
+; Brag for Heidrun
 ;
 ;   /brag   your channels, networks and power
 ;

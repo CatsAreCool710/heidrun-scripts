@@ -3,12 +3,12 @@
 ; @summary Count nick++ and nick--
 ; @description Counts karma as people give it in your channels, nick++ for good and nick-- for not so good, and /karma alice says alice's. Nobody can give themselves karma.
 ; @category fun
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands karma
 ; @help karma Someone's karma, said where you are; with no nick, your own
 ;
-; Karma for Heydrun
+; Karma for Heidrun
 ;
 ;   /karma [nick]   their karma, or yours, said where you are
 ;

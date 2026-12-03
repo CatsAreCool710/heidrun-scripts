@@ -3,13 +3,13 @@
 ; @summary Leave someone a message for when they're back
 ; @description /tell alice the build is fixed leaves alice a message: the next time she speaks or joins in a channel you're both in, she gets it as a notice from you, with how long ago you left it.
 ; @category tools
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands tell
-; @minheydrun 1.8.3
+; @minheidrun 1.8.3
 ; @help tell Leave someone a message for when they're next around: /tell <nick> <message>; /tell lists those waiting
 ;
-; Tell for Heydrun
+; Tell for Heidrun
 ;
 ;   /tell <nick> <message>   leave it for them
 ;   /tell                    the messages still waiting, on this network

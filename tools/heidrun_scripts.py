@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""heydrun-scripts' one tool: check scripts, start a new one, and build the catalogue.
+"""heidrun-scripts' one tool: check scripts, start a new one, and build the catalogue.
 
 Plain Python 3, no packages, so it runs the same on a contributor's computer and in CI.
 
-    python tools/heydrun_scripts.py lint                  check every script
-    python tools/heydrun_scripts.py lint --base origin/main
+    python tools/heidrun_scripts.py lint                  check every script
+    python tools/heidrun_scripts.py lint --base origin/main
                                                           also check a pull request's rules:
                                                           one script changed, version raised
-    python tools/heydrun_scripts.py new <name>            start scripts/<name>.hex from the template
-    python tools/heydrun_scripts.py build <folder>        index.json, the scripts and their pages
-        [--css-href ../style.css] [--home ../]           to share the Heydrun site's stylesheet
+    python tools/heidrun_scripts.py new <name>            start scripts/<name>.hex from the template
+    python tools/heidrun_scripts.py build <folder>        index.json, the scripts and their pages
+        [--css-href ../style.css] [--home ../]           to share the Heidrun site's stylesheet
 
 The metadata is a block of `; @key value` comments at the top of each script, before any code,
 so it travels with the script itself. See CONTRIBUTING.md.
@@ -29,7 +29,7 @@ MAX_BYTES = 64 * 1024
 NAME = re.compile(r"^[a-z0-9_]{1,32}$")
 VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 REQUIRED = ["name", "version", "summary", "description", "author", "license"]
-KNOWN = set(REQUIRED) | {"category", "commands", "uses", "homepage", "option", "help", "minheydrun"}
+KNOWN = set(REQUIRED) | {"category", "commands", "uses", "homepage", "option", "help", "minheidrun"}
 # What a script is, as `@category` names it, and how it's shown; a script can be in more than one.
 CATEGORIES = {
     "fun": "Fun",
@@ -126,8 +126,8 @@ def entry(path):
     }
     if one(meta, "homepage"):
         e["homepage"] = one(meta, "homepage")
-    if one(meta, "minheydrun"):
-        e["minheydrun"] = one(meta, "minheydrun")
+    if one(meta, "minheidrun"):
+        e["minheidrun"] = one(meta, "minheidrun")
     return e
 
 
@@ -166,7 +166,7 @@ def lint_file(path):
     for c in cats:
         if c not in CATEGORIES:
             errors.append(f"@category {c} isn't one of: {', '.join(CATEGORIES)}")
-    for key in ("name", "version", "summary", "description", "license", "homepage", "minheydrun"):
+    for key in ("name", "version", "summary", "description", "license", "homepage", "minheidrun"):
         if len(meta.get(key, [])) > 1:
             errors.append(f"has @{key} more than once")
     name = one(meta, "name")
@@ -349,7 +349,7 @@ PAGE = """<!doctype html>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header>
-<a class="site" href="{home}">Heydrun</a>
+<a class="site" href="{home}">Heidrun</a>
 <nav aria-label="Site">
 <ul>
 <li><a href="{home}">Home</a></li>
@@ -362,13 +362,13 @@ PAGE = """<!doctype html>
 {body}
 </main>
 <footer>
-<p>Scripts are contributed by their authors, under the licence each names. <a href="https://github.com/CatsAreCool710/heydrun-scripts">Add yours, or report one, on GitHub</a>.</p>
+<p>Scripts are contributed by their authors, under the licence each names. <a href="https://github.com/CatsAreCool710/heidrun-scripts">Add yours, or report one, on GitHub</a>.</p>
 </footer>
 </body>
 </html>
 """
 
-INSTALL = """<p>In Heydrun, open <strong>Settings</strong>, then <strong>Scripts</strong>, and choose <strong>Browse scripts</strong>.
+INSTALL = """<p>In Heidrun, open <strong>Settings</strong>, then <strong>Scripts</strong>, and choose <strong>Browse scripts</strong>.
 A script you install starts switched off, so you can read it first: turn it on from the Scripts screen.
 You can also download a script below and import it with <strong>Import file</strong>.</p>"""
 
@@ -386,7 +386,7 @@ def page(title, desc, body, depth, css_href, home, current=False):
 
 def uses_list(e):
     if not e["uses"]:
-        return "<p>It keeps to Heydrun: it doesn't contact the internet, open files or post notifications.</p>"
+        return "<p>It keeps to Heidrun: it doesn't contact the internet, open files or post notifications.</p>"
     return "<ul>" + "".join(f"<li>{esc(USES[u][0])}</li>" for u in e["uses"] if u in USES) + "</ul>"
 
 
@@ -418,7 +418,7 @@ def build(out, css_href=None, home="../"):
                 f"{e['size']} bytes, SHA-256 <code>{e['sha256']}</code>.</p>\n"
                 f"<h2>Source</h2>\n<pre><code>{esc(source)}</code></pre>\n")
         (out / e["name"]).mkdir(exist_ok=True)
-        (out / e["name"] / "index.html").write_text(page(f"{e['name']}: Heydrun scripts", e["description"], body, 1, css_href, home), encoding="utf-8")
+        (out / e["name"] / "index.html").write_text(page(f"{e['name']}: Heidrun scripts", e["description"], body, 1, css_href, home), encoding="utf-8")
     removed = json.loads(REMOVED.read_text(encoding="utf-8")) if REMOVED.exists() else []
     index = {"format": 1, "scripts": entries, "removed": removed}
     (out / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -428,13 +428,13 @@ def build(out, css_href=None, home="../"):
                          for e in entries if c in e["categories"])
     items = "\n".join(f"<h3>{esc(label)}</h3>\n<ul>\n{items_in(c)}\n</ul>" for c, label in CATEGORIES.items()
                       if any(c in e["categories"] for e in entries))
-    body = (f"<h1>Heydrun scripts</h1>\n<p>Scripts add commands and features to Heydrun: games, text effects, translations and more. "
-            f"Each is checked before it's added, runs in Heydrun's sandbox, and says what it reaches beyond Heydrun, "
+    body = (f"<h1>Heidrun scripts</h1>\n<p>Scripts add commands and features to Heidrun: games, text effects, translations and more. "
+            f"Each is checked before it's added, runs in Heidrun's sandbox, and says what it reaches beyond Heidrun, "
             f"such as the internet.</p>\n<h2>Installing</h2>\n{INSTALL}\n"
             f"<h2>All {len(entries)} scripts</h2>\n{items}\n"
-            f"<h2>Writing your own</h2>\n<p>See <a href=\"{esc(home)}docs/scripting/\">Heydrun's scripting guide</a>, "
-            f"then send yours by pull request to <a href=\"https://github.com/CatsAreCool710/heydrun-scripts\">heydrun-scripts</a>.</p>\n")
-    (out / "index.html").write_text(page("Heydrun scripts", "Scripts for Heydrun, an accessible IRC client for Android.", body, 0, css_href, home, current=True), encoding="utf-8")
+            f"<h2>Writing your own</h2>\n<p>See <a href=\"{esc(home)}docs/scripting/\">Heidrun's scripting guide</a>, "
+            f"then send yours by pull request to <a href=\"https://github.com/CatsAreCool710/heidrun-scripts\">heidrun-scripts</a>.</p>\n")
+    (out / "index.html").write_text(page("Heidrun scripts", "Scripts for Heidrun, an accessible IRC client for Android.", body, 0, css_href, home, current=True), encoding="utf-8")
     print(f"Built {len(entries)} scripts into {out}")
     return 0
 

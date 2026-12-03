@@ -4,12 +4,12 @@
 ; @description Pick an image and upload it to a Paste site, then send the link to the channel or keep it to yourself.
 ; @category media
 ; @author J Samuel (HexDroid)
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands img imgme
 ; @uses files http
 ;
-; Image upload for Heydrun
+; Image upload for Heidrun
 ; For websites that use https://phpaste.sourceforge.io
 ;
 ; /img   picks an image and uploads it, then sends the link to the channel.
@@ -31,7 +31,7 @@
 ;
 ; Globals are shared by every script, so the settings carry an img_ prefix.
 ;
-; The picker never opens on its own: Heydrun asks first, and you choose the file. The
+; The picker never opens on its own: Heidrun asks first, and you choose the file. The
 ; script is handed a token for that one file, not a path, and can read nothing else.
 
 on LOAD {

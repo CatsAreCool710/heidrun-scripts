@@ -1,19 +1,19 @@
 ; @name remind
 ; @version 1.0.0
 ; @summary A reminder in some minutes
-; @description /remind 20 take the pizza out reminds you in 20 minutes, with a notification and a line where you set it, even with Heydrun in the background.
+; @description /remind 20 take the pizza out reminds you in 20 minutes, with a notification and a line where you set it, even with Heidrun in the background.
 ; @category tools
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands remind
 ; @uses notify
 ; @help remind Remind you in that many minutes: /remind 20 take the pizza out
 ;
-; Remind for Heydrun
+; Remind for Heidrun
 ;
 ;   /remind <minutes> <what>   a reminder in 1 to 1440 minutes
 ;
-; Shown only to you. A reminder is lost if Heydrun is closed or its scripts are reloaded
+; Shown only to you. A reminder is lost if Heidrun is closed or its scripts are reloaded
 ; before it's due.
 
 alias remind {

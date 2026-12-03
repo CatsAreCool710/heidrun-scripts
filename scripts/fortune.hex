@@ -3,12 +3,12 @@
 ; @summary Open a fortune cookie
 ; @description Open a fortune cookie with /fortune: one of its fortunes, written for IRC, in the channel.
 ; @category fun
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands fortune
 ; @help fortune Open a fortune cookie and say what it says
 ;
-; Fortune for Heydrun
+; Fortune for Heidrun
 ;
 ;   /fortune   what your fortune cookie says
 ;

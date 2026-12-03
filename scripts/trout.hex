@@ -3,15 +3,15 @@
 ; @summary Slap someone with a large trout
 ; @description The classic: /trout slaps someone around a bit with a large trout.
 ; @category fun
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands trout
 ;
-; Trout slap for Heydrun
+; Trout slap for Heidrun
 ;
 ;   /trout <nick>   slaps them around a bit with a large trout
 ;
-; Heydrun's own /slap picks a different fish each time.
+; Heidrun's own /slap picks a different fish each time.
 
 alias trout {
   if ($len($1) == 0) {

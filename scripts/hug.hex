@@ -3,11 +3,11 @@
 ; @summary Give someone a hug
 ; @description Give someone a hug with /hug.
 ; @category fun
-; @author Heydrun contributors
+; @author Heidrun contributors
 ; @license GPL-3.0-or-later
 ; @commands hug
 ;
-; Hug for Heydrun
+; Hug for Heidrun
 ;
 ;   /hug <nick>   hugs them
 

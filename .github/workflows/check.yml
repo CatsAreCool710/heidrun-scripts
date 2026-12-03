@@ -24,26 +24,26 @@ jobs:
       - name: Test the tool
         run: python -m unittest discover -s tools -p "test_*.py"
       - name: Lint every script
-        run: python tools/heydrun_scripts.py lint
+        run: python tools/heidrun_scripts.py lint
       - name: One script, its version raised
         if: github.event_name == 'pull_request'
-        run: python tools/heydrun_scripts.py lint --base origin/${{ github.base_ref }}
+        run: python tools/heidrun_scripts.py lint --base origin/${{ github.base_ref }}
       - name: Build the catalogue
-        run: python tools/heydrun_scripts.py build _site
+        run: python tools/heidrun_scripts.py build _site
 
-  # Each script loaded in Heydrun's own engine, so one that doesn't load is caught here.
+  # Each script loaded in Heidrun's own engine, so one that doesn't load is caught here.
   load:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
-          path: heydrun-scripts
+          path: heidrun-scripts
           persist-credentials: false
       - uses: actions/checkout@v7
         with:
-          repository: CatsAreCool710/Heydrun
+          repository: CatsAreCool710/Heidrun
           ref: dev
-          path: Heydrun
+          path: Heidrun
           persist-credentials: false
       - uses: actions/setup-java@v6
         with:
@@ -51,7 +51,7 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v6
       - name: Load every script
-        working-directory: Heydrun
+        working-directory: Heidrun
         env:
-          HEYDRUN_SCRIPTS: ${{ github.workspace }}/heydrun-scripts
-        run: ./gradlew :app:testDebugUnitTest --tests "fail.terrible.dev.heydrun.script.HexEngineTest.theCataloguesScriptsLoadCleanly" --console=plain
+          HEIDRUN_SCRIPTS: ${{ github.workspace }}/heidrun-scripts
+        run: ./gradlew :app:testDebugUnitTest --tests "fail.terrible.dev.heidrun.script.HexEngineTest.theCataloguesScriptsLoadCleanly" --console=plain
