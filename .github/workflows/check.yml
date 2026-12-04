@@ -31,8 +31,10 @@ jobs:
       - name: Build the catalogue
         run: python tools/heidrun_scripts.py build _site
 
-  # Each script loaded in Heidrun's own engine, so one that doesn't load is caught here.
+  # Each script loaded in Heidrun's own engine, so one that doesn't load is caught here. Only in
+  # heidrun-scripts itself: the test also tries some of its scripts by name.
   load:
+    if: ${{ github.repository == 'CatsAreCool710/heidrun-scripts' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
