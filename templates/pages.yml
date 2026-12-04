@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   publish:
+    # Not in the template itself, which has no catalogue to publish; copies made from it do.
+    if: ${{ !github.event.repository.is_template }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
