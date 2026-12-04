@@ -1,12 +1,12 @@
 ; @name translate
-; @version 1.0.1
+; @version 1.0.2
 ; @summary Translate lines you can't read
 ; @description Translates lines in a language you don't read as they arrive, through a LibreTranslate server you choose; /tr translates any line.
 ; @category tools
 ; @author J Samuel (HexDroid)
 ; @author Heidrun contributors
 ; @license GPL-3.0-or-later
-; @commands tr tr_diag
+; @commands tr
 ; @uses http
 ;
 ; Auto translations for Heidrun
@@ -97,7 +97,7 @@ alias tr_body {
 ; Turn an HTTP status into a human hint ($1 = status, $2 = transport error if any).
 alias tr_diag {
   if ($1 == 405) { return status 405 (Method Not Allowed) from %tr_ep }
-  if ($1 == 403) { return status 403: the endpoint needs an API key, set %tr_apikey (or the key is wrong). }
+  if ($1 == 403) { return status 403: the endpoint needs an API key, set %%tr_apikey (or the key is wrong). }
   if ($1 == 400) { return status 400: the server rejected the request (often a missing API key or unsupported language). }
   if ($1 == 0) {
     if ($len($2) > 0) { return could not reach %tr_ep ($2) }
