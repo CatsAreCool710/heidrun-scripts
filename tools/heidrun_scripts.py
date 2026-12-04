@@ -78,8 +78,9 @@ def parse(text):
 
 
 def code_of(text):
-    """The script without its comments, for finding what it uses."""
-    return "\n".join(line.split(";", 1)[0] for line in text.splitlines())
+    """The script without its comments, for finding what it uses. As in Heidrun, a `;` starts a
+    comment only at the start of a line or after a space; `one; http.get` is all code."""
+    return "\n".join(re.split(r"(?:^|(?<=\s));", line, maxsplit=1)[0] for line in text.splitlines())
 
 
 def one(meta, key):

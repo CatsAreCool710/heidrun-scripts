@@ -69,6 +69,12 @@ class LintTest(unittest.TestCase):
         text = GOOD.replace("alias hello { echo -a hello }", "; http.get would be nice\nalias hello { echo -a hello }")
         self.assertEqual([], self.problems(text)[0])
 
+    def test_a_semicolon_after_text_isnt_a_comment(self):
+        text = GOOD.replace("alias hello { echo -a hello }", "alias hello { echo -a one; http.get https://example.org DONE }")
+        self.assertIn("uses http without saying so: add it to @uses", self.problems(text)[0])
+        text = GOOD.replace("alias hello { echo -a hello }", "alias hello { echo -a hello }   ; http.get later")
+        self.assertEqual([], self.problems(text)[0])
+
     def test_notify_and_raw_are_statements(self):
         errors, _ = self.problems(GOOD.replace("echo -a hello", "notify hello"))
         self.assertIn("uses notify without saying so: add it to @uses", errors)
