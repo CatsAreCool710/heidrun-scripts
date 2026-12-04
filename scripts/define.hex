@@ -1,5 +1,5 @@
 ; @name define
-; @version 1.0.0
+; @version 1.0.1
 ; @summary What an English word means
 ; @description /define serendipity gives the word's first meaning from the Free Dictionary at dictionaryapi.dev, with whether it's a noun, verb and so on. Shown to you, or said where you are with /define -s.
 ; @category tools
@@ -41,7 +41,8 @@ on SIGNAL:define_done {
     return
   }
   set -l %kind $json($httpbody, 0.meanings.0.partOfSpeech)
-  set -l %line $3, $iif($len(%kind) > 0, %kind: , )%meaning
+  set -l %line $3, %meaning
+  if ($len(%kind) > 0) { set -l %line $3, %kind: %meaning }
   if ($2 == 1 && $1 != *server*) { msg $1 %line }
   else { echo $1 %line }
 }
