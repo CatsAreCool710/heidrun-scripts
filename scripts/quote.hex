@@ -1,24 +1,24 @@
 ; @name quote
-; @version 1.0.0
+; @version 1.1.0
 ; @summary Keep a channel's best lines and bring them back
-; @description Keep the lines worth remembering with /quote add, then /quote brings one back at random, /quote 3 the third, and /quote find a word searches them. Each channel has its own.
+; @description Keep the best lines with /quotes add; /quotes brings one back at random, /quotes 3 the third, /quotes find a word searches. Each channel has its own; /quote still sends raw lines.
 ; @category fun
 ; @author Heidrun contributors
 ; @license GPL-3.0-or-later
-; @commands quote
+; @commands quotes
 ; @minheidrun 1.8.3
-; @help quote A quote at random; /quote <n> that one; /quote add <text>; /quote find <word>; /quote del <n>
+; @help quotes A quote at random; /quotes <n> that one; /quotes add <text>; /quotes find <word>; /quotes del <n>
 ;
 ; Quote for Heidrun
 ;
-;   /quote              one of this channel's quotes, at random
-;   /quote <n>          quote number n
-;   /quote add <text>   keep a quote, such as <alice> it works on my machine
-;   /quote find <word>  the quotes with that word in them, shown to you
-;   /quote del <n>      forget quote number n
+;   /quotes              one of this channel's quotes, at random
+;   /quotes <n>          quote number n
+;   /quotes add <text>   keep a quote, such as <alice> it works on my machine
+;   /quotes find <word>  the quotes with that word in them, shown to you
+;   /quotes del <n>      forget quote number n
 ;
 ; Kept on your phone, for each channel on each network. Quotes are said where you type
-; /quote; adding, finding and forgetting are shown only to you.
+; /quotes; adding, finding and forgetting are shown only to you.
 
 on LOAD {
   if ($len(%quotes) == 0) { set -p %quotes $list() }
@@ -34,7 +34,7 @@ alias quote_say {
   else { msg $chan $1- }
 }
 
-alias quote {
+alias quotes {
   ; This channel's quotes, as their places in %quotes.
   set -l %key $network/$lower($chan)$chr(9)
   set -l %here $list()
@@ -44,7 +44,7 @@ alias quote {
     inc %i
   }
   if ($1 == add) {
-    if ($len($2-) == 0) { echo -a Usage: /quote add <text> | return }
+    if ($len($2-) == 0) { echo -a Usage: /quotes add <text> | return }
     push %quotes $network/$lower($chan)$chr(9)$2-
     set -p %quotes %quotes
     echo -a Kept as quote $calc($len(%here) + 1).
@@ -75,11 +75,11 @@ alias quote {
     return
   }
   if ($len(%here) == 0) {
-    echo -a No quotes here yet: keep one with /quote add <text>
+    echo -a No quotes here yet: keep one with /quotes add <text>
     return
   }
   if ($len($1) > 0) {
-    if ($re_match($1, ^[0-9]+$) == false || $1 < 1 || $1 > $len(%here)) { echo -a There are $len(%here) quotes here: /quote 1 to /quote $len(%here) | return }
+    if ($re_match($1, ^[0-9]+$) == false || $1 < 1 || $1 > $len(%here)) { echo -a There are $len(%here) quotes here: /quotes 1 to /quotes $len(%here) | return }
     set -l %n $1
   }
   else { set -l %n $rand(1, $len(%here)) }
