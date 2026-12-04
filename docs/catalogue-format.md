@@ -1,8 +1,8 @@
 # The catalogue format
 
-Heidrun reads a script repository from one file, `index.json`, at an HTTPS address. This repository
-publishes its own at `https://dev.terrible.fail/heidrun/scripts/index.json`; any other repository
-publishes one the same way, and someone adds it in Heidrun by that address. `tools/heidrun_scripts.py build`
+Heidrun reads a script repository from one file, `index.json`, at an HTTPS address. Heidrun's own
+repository, heidrun-scripts, publishes its at `https://dev.terrible.fail/heidrun/scripts/index.json`; any other
+repository publishes one the same way, and someone adds it in Heidrun by that address. `tools/heidrun_scripts.py build`
 writes it from the scripts' headers, so you never write it by hand.
 
 ## index.json
@@ -54,7 +54,7 @@ Each script:
 | `uses` | | what it reaches beyond Heidrun: `http`, `files`, `notify`, `raw`, `age`; Heidrun shows these before installing |
 | `categories` | | what it is, one or more of `fun`, `games`, `text` (text effects), `tools`, `channel` (channel moderation) and `media` (music and media); Browse scripts groups and filters by them |
 | `help` | | what each command does, by command, from its `@help` lines |
-| `options` | | its switches: `name`, `label`, `on` |
+| `options` | | its options: `name`, `label` and `kind` (`switch`, `number` or `text`), with `on` for a switch and `value` for the others |
 | `path` | required | where the script is, relative to `index.json` |
 | `sha256` | required | of the script file, as it's served; Heidrun won't install a script that doesn't match |
 | `size` | required | in bytes |
@@ -62,7 +62,8 @@ Each script:
 
 ## What Heidrun does with it
 
-- It fetches `index.json` only when someone opens Browse scripts, and only over HTTPS. While a
+- It fetches `index.json` only when someone opens Browse scripts or types `/script install`, and as the
+  Scripts screen opens if they have a script from it; only over HTTPS. While a
   network goes through a proxy, such as Tor, it doesn't fetch at all, as script requests don't.
 - It reads at most 1 MB of `index.json` and 64 KB of each script.
 - It downloads a script from `path`, checks its SHA-256 against `sha256`, and installs it switched

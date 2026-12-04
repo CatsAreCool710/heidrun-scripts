@@ -14,11 +14,11 @@ by default; your own repository is yours to run.
 2. Write scripts as [CONTRIBUTING.md](../CONTRIBUTING.md) describes, starting each with
    `python tools/heidrun_scripts.py new <name>`, and check them with `lint`.
 3. Publish the catalogue somewhere that serves files over HTTPS:
-   - **GitHub Pages:** copy `templates/pages.yml` to `.github/workflows/pages.yml`, and in the
+   - **GitHub Pages:** the template has the workflow already, as `.github/workflows/pages.yml`; in the
      repository's settings, under Pages, choose GitHub Actions. Each push to main publishes it, at
      `https://<you>.github.io/<repository>/index.json`.
    - **Any web server:** run `python tools/heidrun_scripts.py build <folder>` and copy the folder up.
-4. In Heidrun, open **Settings**, **Scripts**, **Repositories**, choose **Add**, and give the address
+4. In Heidrun, open **Settings**, then **Extras**, choose **Manage** under Scripts, and choose **Browse scripts**, then **Repositories and links**, choose **Add**, and give the address
    of your `index.json`.
 
 ## Keeping it safe

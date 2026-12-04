@@ -53,7 +53,7 @@ USES = {
     "files": ("Opens a file you pick", re.compile(r"\bmedia\.pick\b")),
     "notify": ("Posts notifications", re.compile(r"(?:^|[|{])\s*notify\b", re.M)),
     "raw": ("Sends raw IRC lines", re.compile(r"(?:^|[|{])\s*raw\b", re.M)),
-    "age": ("Uses encrypted game messages", re.compile(r"\bage\.(?:send|deal|ident|invite|rekey|open)\b")),
+    "age": ("Uses encrypted game messages", re.compile(r"\bage\.[a-z]+\b")),
 }
 
 # The script `new` starts from: templates/script.hex, with NAME replaced.
@@ -368,7 +368,7 @@ PAGE = """<!doctype html>
 </html>
 """
 
-INSTALL = """<p>In Heidrun, open <strong>Settings</strong>, then <strong>Scripts</strong>, and choose <strong>Browse scripts</strong>.
+INSTALL = """<p>In Heidrun, open <strong>Settings</strong>, then <strong>Extras</strong>, choose <strong>Manage</strong> under Scripts, and choose <strong>Browse scripts</strong>.
 A script you install starts switched off, so you can read it first: turn it on from the Scripts screen.
 You can also download a script below and import it with <strong>Import file</strong>.</p>"""
 
@@ -413,7 +413,7 @@ def build(out, css_href=None, home="../"):
                 f"<dt>Category</dt><dd>{esc(', '.join(CATEGORIES[c] for c in e['categories']))}</dd>\n"
                 f"<dt>Commands</dt><dd>{cmds}</dd>\n</dl>\n"
                 f"<h2>What it uses</h2>\n{uses_list(e)}\n"
-                + (f"<h2>Options</h2>\n<ul>" + "".join(f"<li>{esc(o['label'])}, {'on' if o['on'] else 'off'} to start with</li>" for o in e["options"]) + "</ul>\n" if e["options"] else "")
+                + (f"<h2>Options</h2>\n<ul>" + "".join(f"<li>{esc(o['label'])}, {('on' if o['on'] else 'off') if o['kind'] == 'switch' else esc(o['value'] or 'empty')} to start with</li>" for o in e["options"]) + "</ul>\n" if e["options"] else "")
                 + f"<h2>Installing it</h2>\n{INSTALL}\n<p><a href=\"../scripts/{esc(path.name)}\" download>Download {esc(path.name)}</a>, "
                 f"{e['size']} bytes, SHA-256 <code>{e['sha256']}</code>.</p>\n"
                 f"<h2>Source</h2>\n<pre><code>{esc(source)}</code></pre>\n")

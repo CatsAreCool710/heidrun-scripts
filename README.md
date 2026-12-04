@@ -6,7 +6,7 @@ text effects, translations and more. Browse them at
 
 ## Installing a script
 
-In Heidrun, open **Settings**, then **Scripts**, and choose **Browse scripts**. Each script says what
+In Heidrun, open **Settings**, then **Extras**, choose **Manage** under Scripts, and choose **Browse scripts**. Each script says what
 it does, who wrote it, its licence, and what it reaches beyond Heidrun, such as the internet. A
 script you install starts switched off, so you can read it first; turn it on from the Scripts screen.
 When a newer version is out, the same screen offers to update it.

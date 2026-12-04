@@ -68,7 +68,7 @@ Raise a script's version each time you change it, so Heidrun offers the update.
 
 ## Using it in Heidrun
 
-Open **Settings**, **Scripts**, **Browse scripts**, then **Repositories**, choose **Add**, and give
+In Heidrun, open **Settings**, then **Extras**, choose **Manage** under Scripts, and choose **Browse scripts**, then **Repositories and links**, choose **Add**, and give
 the address of your `index.json`. Its scripts are listed beside the main repository's.
 
 ## Keeping it safe
