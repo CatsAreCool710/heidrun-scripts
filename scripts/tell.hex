@@ -1,7 +1,7 @@
 ; @name tell
-; @version 1.0.0
+; @version 1.0.1
 ; @summary Leave someone a message for when they're back
-; @description /tell alice the build is fixed leaves alice a message: the next time she speaks or joins in a channel you're both in, she gets it as a notice from you, with how long ago you left it.
+; @description /tell alice the build is fixed leaves alice a message: the next time they speak or join in a channel you're both in, they get it as a notice from you, with how long ago you left it.
 ; @category tools
 ; @author Heidrun contributors
 ; @license GPL-3.0-or-later
@@ -60,7 +60,7 @@ alias tell_deliver {
     if ($get(%parts, 0) == $network && $get(%parts, 1) == $lower($1)) {
       set -l %msg $substr(%t, $calc($len($get(%parts, 0)) + $len($get(%parts, 1)) + $len($get(%parts, 2)) + 3))
       set -l %secs $calc($ctime - $get(%parts, 2))
-      notice $1 $me asked me to tell you, $iif(%secs < 60, just now, $duration(%secs) ago): %msg
+      notice $1 A message left for you $iif(%secs < 60, just now, $duration(%secs) ago): %msg
       unsetat %tells %i
       inc %sent
     }
