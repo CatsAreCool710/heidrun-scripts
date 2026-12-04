@@ -1,5 +1,5 @@
 ; @name calc
-; @version 1.0.0
+; @version 1.0.1
 ; @summary A calculator: /calc 2 + 3 * 4
 ; @description Work out a sum with /calc, such as /calc (12 + 30) / 7: numbers with + - * / % and brackets. The answer is shown to you, or said in the channel with /calc -s.
 ; @category tools
@@ -27,10 +27,6 @@ alias calc {
     return
   }
   set -l %answer $calc(%sum)
-  if ($len(%answer) == 0) {
-    echo -a That sum couldn't be worked out: %sum
-    return
-  }
   if (%say == 1 && $chan != *server*) { msg $chan %sum = %answer }
   else { echo -a %sum = %answer }
 }
