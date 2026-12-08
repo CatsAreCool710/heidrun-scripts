@@ -1,0 +1,53 @@
+; @name slap
+; @version 1.0.0
+; @summary Slap someone around a bit with a fish
+; @description /slap slaps someone around a bit with a fish, a different one each time.
+; @category fun
+; @author Heidrun contributors
+; @license GPL-3.0-or-later
+; @commands slap
+;
+; Fish slap for Heidrun
+;
+;   /slap <nick>   slaps them around a bit with a fish, picked at random
+;
+; /trout always uses a large trout.
+
+on LOAD {
+  set %slap_fish $list()
+  push %slap_fish a large trout
+  push %slap_fish a slippery eel
+  push %slap_fish a giant squid
+  push %slap_fish a rubber halibut
+  push %slap_fish a flapping salmon
+  push %slap_fish a tiny herring
+  push %slap_fish a fierce piranha
+  push %slap_fish a bucket of sardines
+  push %slap_fish a frozen mackerel
+  push %slap_fish an irate pufferfish
+  push %slap_fish a soggy catfish
+  push %slap_fish a wet flounder
+  push %slap_fish a tin of anchovies
+  push %slap_fish a startled clownfish
+  push %slap_fish a barracuda
+  push %slap_fish a sturgeon
+  push %slap_fish a confused cod
+  push %slap_fish a haddock
+  push %slap_fish a swordfish (flat side)
+  push %slap_fish a jellyfish
+  push %slap_fish an electric eel
+  push %slap_fish a koi carp
+  push %slap_fish a sardine
+  push %slap_fish an anchovy
+  push %slap_fish a kipper
+}
+
+alias slap {
+  if ($len($1) == 0) {
+    echo -a Usage: /slap <nick>
+    return
+  }
+  set -l %line slaps $1 around a bit with $pick(%slap_fish)
+  if ($chan == *server*) { echo -a * $me %line }
+  else { me %line }
+}
