@@ -42,7 +42,7 @@ Every script starts with its metadata, one `; @key value` comment a line, before
 | `@license` | required | an open-source licence, by SPDX id: GPL-3.0-or-later, MIT, Apache-2.0, BSD-3-Clause and the others `lint` lists |
 | `@category` | required | what it is, one or more of: `fun`, `games`, `text` (text effects), `tools`, `channel` (channel moderation), `media` (music and media); Browse scripts and the site group scripts by it |
 | `@commands` | if any | the commands it adds, without the slash |
-| `@uses` | if any | what it reaches beyond Heidrun: `http` (the internet), `files` (a file you pick), `notify` (notifications), `raw` (raw IRC lines), `age` (encrypted game messages) |
+| `@uses` | if any | what it reaches beyond Heidrun: `http` (the internet), `files` (a file you pick), `notify` (notifications), `raw` (raw IRC lines) |
 | `@homepage` | optional | where to read more |
 | `@minheidrun` | optional | the oldest Heidrun version it works with |
 | `@option` | optional | an option on the Scripts screen and in `/set`: `; @option %name on Label` (a switch, `on` or `off`), `number=5` (a number) or `text="Hello"` (text), then its label |

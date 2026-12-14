@@ -53,7 +53,6 @@ USES = {
     "files": ("Opens a file you pick", re.compile(r"\bmedia\.pick\b")),
     "notify": ("Posts notifications", re.compile(r"(?:^|[|{])\s*notify\b", re.M)),
     "raw": ("Sends raw IRC lines", re.compile(r"(?:^|[|{])\s*raw\b", re.M)),
-    "age": ("Uses encrypted game messages", re.compile(r"\bage\.[a-z]+\b")),
 }
 
 # The script `new` starts from: templates/script.hex, with NAME replaced.

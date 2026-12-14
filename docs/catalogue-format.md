@@ -51,7 +51,7 @@ Each script:
 | `authors` | required | a list |
 | `license` | required | an SPDX identifier |
 | `commands` | | the commands it adds |
-| `uses` | | what it reaches beyond Heidrun: `http`, `files`, `notify`, `raw`, `age`; Heidrun shows these before installing |
+| `uses` | | what it reaches beyond Heidrun: `http`, `files`, `notify`, `raw`; Heidrun shows these before installing |
 | `categories` | | what it is, one or more of `fun`, `games`, `text` (text effects), `tools`, `channel` (channel moderation) and `media` (music and media); Browse scripts groups and filters by them |
 | `help` | | what each command does, by command, from its `@help` lines |
 | `options` | | its options: `name`, `label` and `kind` (`switch`, `number` or `text`), with `on` for a switch and `value` for the others |
